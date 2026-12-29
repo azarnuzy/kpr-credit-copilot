@@ -28,3 +28,14 @@ class State(TypedDict, total=False):
 class WorkerState(TypedDict):
     application_dir: str
     document: str
+
+
+class IncomeState(TypedDict):
+    extracted: dict
+    income: int | None
+    findings: list
+
+
+class IncomeOutput(TypedDict):
+    income: int | None
+    findings: list
