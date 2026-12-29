@@ -1,0 +1,8 @@
+{
+  "dependencies": ["."],
+  "graphs": {
+    "kpr": "kpr_copilot.graph:graph"
+  },
+  "env": "./.env",
+  "python_version": "3.13"
+}
