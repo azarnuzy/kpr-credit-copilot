@@ -494,45 +494,32 @@ Hal yang harus dipahami:
 
 Test otomatis di `tests/` belum diperbarui ke nama bahasa Inggris yang baru. Periksa hasil graph secara manual lewat LangGraph Studio dengan `application_dir` menunjuk folder `data/berkas/kasus-NN`.
 
-### Hasil yang harus benar
+### Kasus yang dijalankan
 
-Berkas bersih lengkap:
+Kamu tidak perlu menjalankan 30 berkas. Untuk ticket 04, jalankan lima berkas ini. Tiap berkas menguji satu aturan baru.
 
-- `findings` kosong.
-- `recommendation` bernilai `eligible`.
-- `existing_installments` sama dengan jumlah cicilan fasilitas aktif.
-- `dsr` dan `ltv` berada di bawah batas.
+| `application_dir` | Yang diuji | `existing_installments` | `dsr` (kira-kira) | `ltv` | Kode di `findings` | `recommendation` |
+| --- | --- | --- | --- | --- | --- | --- |
+| `data/berkas/kasus-01` | Berkas bersih | `0` | `0.3151` | `0.8` | kosong | `eligible` |
+| `data/berkas/kasus-08` | Cicilan tersembunyi | `4000000` | `0.3622` | `0.8` | `HIDDEN_INSTALLMENT` | `needs_data` |
+| `data/berkas/kasus-09` | Kolektibilitas 2 | `1500000` | `0.3751` | `0.8` | `ARREARS` | `needs_data` |
+| `data/berkas/kasus-10` | Agunan kurang | `0` | `0.2836` | `0.8` | `INSUFFICIENT_COLLATERAL` | `needs_data` |
+| `data/berkas/kasus-16` | DSR di atas batas | `0` | `0.4431` | `0.8` | kosong | `not_eligible` |
 
-Cicilan tersembunyi di mutasi:
+Yang perlu diperhatikan:
 
-- Debit Rp1.500.000 dengan keterangan `ANGSURAN` yang tidak cocok dengan fasilitas aktif menjadi `HIDDEN_INSTALLMENT`.
-- `existing_installments` bertambah Rp1.500.000, bukan Rp4.500.000 walaupun debit muncul tiga bulan.
-- `dsr` naik karena cicilan tersembunyi masuk.
-- `recommendation` menjadi `needs_data` jika tidak ada alasan `not_eligible`.
+- `kasus-08`: `existing_installments` adalah cicilan fasilitas aktif Rp2.500.000 ditambah cicilan tersembunyi Rp1.500.000. Cicilan tersembunyi dihitung satu kali walaupun muncul di tiga bulan.
+- `kasus-10`: harga rumah Rp1.100.000.000 lebih dari 10% di atas appraisal Rp900.000.000. `ltv` tetap dihitung dari jumlah pinjaman dibagi nilai appraisal.
+- Teks `memo` bebas karena ditulis LLM.
 
-Tunggakan:
+Berkas berikut opsional:
 
-- Kolektibilitas 2 menghasilkan Temuan `ARREARS` dan Rekomendasi `needs_data`.
-- Kolektibilitas 3 menghasilkan Temuan `ARREARS` dan Rekomendasi `not_eligible`.
-
-Agunan:
-
-- Harga rumah Rp500.000.000 dan appraisal Rp400.000.000 menghasilkan `INSUFFICIENT_COLLATERAL` karena harga lebih dari 10% di atas appraisal.
-- `ltv` tetap dihitung dari jumlah pinjaman dibagi nilai appraisal.
-
-Berkas tidak lengkap:
-
-- Setiap dokumen hilang atau rusak menghasilkan satu Temuan `MISSING_DOCUMENT`.
-- Tanpa appraisal, `ltv` bernilai `None`.
-- Tanpa formulir, `dsr` bernilai `None` dan Rekomendasi `needs_data`.
-- Tanpa Riwayat Kredit, `existing_installments` memakai `stated_other_installments`.
-
-Batas dari DSR atau LTV:
-
-- DSR di atas `max_dsr` menghasilkan `not_eligible` walaupun tidak ada Temuan.
-- LTV di atas `max_ltv` menghasilkan `not_eligible` walaupun tidak ada Temuan.
-
-Kamu bisa memeriksa hasil di Studio dengan berkas lengkap. Periksa `findings`, `existing_installments`, `max_collectibility`, `dsr`, `ltv`, dan `recommendation`. Teks `memo` bebas karena ditulis LLM.
+| `application_dir` | Yang diuji | Hasil |
+| --- | --- | --- |
+| `data/berkas/kasus-18` | Kolektibilitas 3 | `ARREARS`, `not_eligible` |
+| `data/berkas/kasus-17` | LTV di atas batas | `ltv` `0.9444`, `not_eligible` |
+| `data/berkas/kasus-13` | Riwayat Kredit hilang | `existing_installments` `1000000` dari formulir, `MISSING_DOCUMENT` |
+| `data/berkas/kasus-14` | Appraisal hilang | `ltv` `None`, `MISSING_DOCUMENT` |
 
 ## Kesalahan umum
 
