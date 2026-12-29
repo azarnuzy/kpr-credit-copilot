@@ -1,0 +1,9 @@
+{
+  "nama": "Utami Kusuma",
+  "jumlah_pinjaman": 700000000,
+  "tenor_bulan": 180,
+  "harga_rumah": 1100000000,
+  "bunga_tahunan": 0.085,
+  "gaji_bersih_dinyatakan": 25000000,
+  "cicilan_lain_dinyatakan": 0
+}

@@ -1,0 +1,9 @@
+{
+  "nama": "Fitriani Hasanah",
+  "jumlah_pinjaman": 600000000,
+  "tenor_bulan": 180,
+  "harga_rumah": 750000000,
+  "bunga_tahunan": 0.085,
+  "gaji_bersih_dinyatakan": 30000000,
+  "cicilan_lain_dinyatakan": 0
+}
