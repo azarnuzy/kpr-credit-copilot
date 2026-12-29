@@ -531,6 +531,16 @@ Perubahan penting dari ticket 01:
 
 Test otomatis di `tests/` belum diperbarui ke nama bahasa Inggris yang baru. Periksa graph secara manual seperti di bawah ini.
 
+### Kasus yang dijalankan
+
+Kamu tidak perlu menjalankan 30 berkas. Untuk ticket 02, jalankan tiga berkas ini saja.
+
+| `application_dir` | Yang diuji | `dsr` (kira-kira) | `ltv` | Kode di `findings` | `recommendation` |
+| --- | --- | --- | --- | --- | --- |
+| `data/berkas/kasus-01` | Lima dokumen lengkap | `0.3151` | `0.8` | kosong | `eligible` |
+| `data/berkas/kasus-14` | Appraisal hilang | `0.3151` | `None` | `MISSING_DOCUMENT` | `needs_data` |
+| `data/berkas/kasus-30` | Formulir hilang | `None` | `None` | `MISSING_DOCUMENT` | `needs_data` |
+
 ### Hasil yang harus benar
 
 Untuk Berkas Pengajuan lengkap dan bersih:
@@ -573,7 +583,7 @@ Folder `data/scan/berkas/` berisi PDF berupa gambar: miring, buram, berbayang, d
 {"application_dir": "data/scan/berkas/kasus-01"}
 ```
 
-Varian scan hanya meniru kualitas gambar yang buruk. Tata letak dokumen tetap sama.
+Varian scan hanya meniru kualitas gambar yang buruk. Tata letak dokumen tetap sama. Cukup jalankan `kasus-01` versi scan, lalu bandingkan dengan hasil `kasus-01` biasa.
 
 ## Kesalahan umum
 

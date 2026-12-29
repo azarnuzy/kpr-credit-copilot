@@ -737,7 +737,7 @@ Test ticket lain belum diperbarui ke nama bahasa Inggris yang baru.
 
 ### Lewat LangGraph Studio
 
-Pakai berkas `data/berkas/kasus-01` yang sudah ada. Kamu tidak perlu membuat file baru. Isi `data/berkas/kasus-01/formulir.json`:
+Pakai berkas `data/berkas/kasus-01` yang sudah ada. Untuk ticket 01 cukup satu berkas ini. Kamu tidak perlu membuat file baru. Isi `data/berkas/kasus-01/formulir.json`:
 
 ```json
 {
