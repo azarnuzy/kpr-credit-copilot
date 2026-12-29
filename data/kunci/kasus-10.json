@@ -1,0 +1,124 @@
+{
+  "ekstraksi": {
+    "Formulir": {
+      "nama": "Irfan Maulana",
+      "jumlah_pinjaman": 720000000,
+      "tenor_bulan": 180,
+      "harga_rumah": 1100000000,
+      "bunga_tahunan": 0.085,
+      "gaji_bersih_dinyatakan": 25000000,
+      "cicilan_lain_dinyatakan": 0
+    },
+    "SlipGaji": {
+      "nama": "Irfan Maulana",
+      "perusahaan": "PT Karya Baja Mandiri",
+      "gaji_bersih": 25000000
+    },
+    "Mutasi": {
+      "transaksi": [
+        {
+          "tanggal": "2026-06-07",
+          "keterangan": "TRANSFER MASUK",
+          "jenis": "kredit",
+          "nominal": 375000
+        },
+        {
+          "tanggal": "2026-06-17",
+          "keterangan": "BELANJA BULANAN",
+          "jenis": "debit",
+          "nominal": 5000000
+        },
+        {
+          "tanggal": "2026-06-18",
+          "keterangan": "BAYAR LISTRIK DAN AIR",
+          "jenis": "debit",
+          "nominal": 1000000
+        },
+        {
+          "tanggal": "2026-06-21",
+          "keterangan": "TARIK TUNAI",
+          "jenis": "debit",
+          "nominal": 2000000
+        },
+        {
+          "tanggal": "2026-06-25",
+          "keterangan": "GAJI BULANAN PT KARYA BAJA MANDIRI",
+          "jenis": "kredit",
+          "nominal": 25000000
+        },
+        {
+          "tanggal": "2026-07-06",
+          "keterangan": "TRANSFER MASUK",
+          "jenis": "kredit",
+          "nominal": 250000
+        },
+        {
+          "tanggal": "2026-07-15",
+          "keterangan": "BELANJA BULANAN",
+          "jenis": "debit",
+          "nominal": 5000000
+        },
+        {
+          "tanggal": "2026-07-19",
+          "keterangan": "BAYAR LISTRIK DAN AIR",
+          "jenis": "debit",
+          "nominal": 1000000
+        },
+        {
+          "tanggal": "2026-07-20",
+          "keterangan": "TARIK TUNAI",
+          "jenis": "debit",
+          "nominal": 2000000
+        },
+        {
+          "tanggal": "2026-07-25",
+          "keterangan": "GAJI BULANAN PT KARYA BAJA MANDIRI",
+          "jenis": "kredit",
+          "nominal": 25000000
+        },
+        {
+          "tanggal": "2026-08-06",
+          "keterangan": "TRANSFER MASUK",
+          "jenis": "kredit",
+          "nominal": 250000
+        },
+        {
+          "tanggal": "2026-08-16",
+          "keterangan": "BELANJA BULANAN",
+          "jenis": "debit",
+          "nominal": 5000000
+        },
+        {
+          "tanggal": "2026-08-18",
+          "keterangan": "BAYAR LISTRIK DAN AIR",
+          "jenis": "debit",
+          "nominal": 1000000
+        },
+        {
+          "tanggal": "2026-08-22",
+          "keterangan": "TARIK TUNAI",
+          "jenis": "debit",
+          "nominal": 2000000
+        },
+        {
+          "tanggal": "2026-08-25",
+          "keterangan": "GAJI BULANAN PT KARYA BAJA MANDIRI",
+          "jenis": "kredit",
+          "nominal": 25000000
+        }
+      ]
+    },
+    "RiwayatKredit": {
+      "fasilitas": []
+    },
+    "Appraisal": {
+      "nilai_pasar": 900000000
+    }
+  },
+  "temuan": [
+    "AGUNAN_KURANG"
+  ],
+  "rekomendasi": "perlu_data",
+  "dsr": 0.2836,
+  "ltv": 0.8
+}

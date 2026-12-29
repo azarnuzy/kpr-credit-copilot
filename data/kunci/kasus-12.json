@@ -1,0 +1,39 @@
+{
+  "ekstraksi": {
+    "Formulir": {
+      "nama": "Erwin Saputra",
+      "jumlah_pinjaman": 800000000,
+      "tenor_bulan": 180,
+      "harga_rumah": 1000000000,
+      "bunga_tahunan": 0.085,
+      "gaji_bersih_dinyatakan": 25000000,
+      "cicilan_lain_dinyatakan": 1500000
+    },
+    "SlipGaji": {
+      "nama": "Erwin Saputra",
+      "perusahaan": "PT Prima Karya Konstruksi",
+      "gaji_bersih": 25000000
+    },
+    "Mutasi": null,
+    "RiwayatKredit": {
+      "fasilitas": [
+        {
+          "pemberi": "PT Koperasi Sejahtera Mandiri",
+          "cicilan_bulanan": 1500000,
+          "sisa_pinjaman": 40000000,
+          "kolektibilitas": 1,
+          "status": "aktif"
+        }
+      ]
+    },
+    "Appraisal": {
+      "nilai_pasar": 1000000000
+    }
+  },
+  "temuan": [
+    "DOKUMEN_HILANG"
+  ],
+  "rekomendasi": "perlu_data",
+  "dsr": 0.3751,
+  "ltv": 0.8
+}

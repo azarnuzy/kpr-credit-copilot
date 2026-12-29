@@ -1,0 +1,168 @@
+{
+  "ekstraksi": {
+    "Formulir": {
+      "nama": "Lukman Hakim",
+      "jumlah_pinjaman": 1000000000,
+      "tenor_bulan": 240,
+      "harga_rumah": 1250000000,
+      "bunga_tahunan": 0.085,
+      "gaji_bersih_dinyatakan": 35000000,
+      "cicilan_lain_dinyatakan": 2500000
+    },
+    "SlipGaji": {
+      "nama": "Lukman Hakim",
+      "perusahaan": "PT Bintang Properti Selaras",
+      "gaji_bersih": 35000000
+    },
+    "Mutasi": {
+      "transaksi": [
+        {
+          "tanggal": "2026-06-06",
+          "keterangan": "TRANSFER MASUK",
+          "jenis": "kredit",
+          "nominal": 700000
+        },
+        {
+          "tanggal": "2026-06-09",
+          "keterangan": "ANGSURAN KPR PT BANK CAKRAWALA NUSANTARA TBK",
+          "jenis": "debit",
+          "nominal": 2500000
+        },
+        {
+          "tanggal": "2026-06-12",
+          "keterangan": "CICILAN KENDARAAN PT ANDALAN FINANCE",
+          "jenis": "debit",
+          "nominal": 1500000
+        },
+        {
+          "tanggal": "2026-06-17",
+          "keterangan": "BELANJA BULANAN",
+          "jenis": "debit",
+          "nominal": 7000000
+        },
+        {
+          "tanggal": "2026-06-19",
+          "keterangan": "BAYAR LISTRIK DAN AIR",
+          "jenis": "debit",
+          "nominal": 1400000
+        },
+        {
+          "tanggal": "2026-06-21",
+          "keterangan": "TARIK TUNAI",
+          "jenis": "debit",
+          "nominal": 2800000
+        },
+        {
+          "tanggal": "2026-06-25",
+          "keterangan": "GAJI BULANAN PT BINTANG PROPERTI SELARAS",
+          "jenis": "kredit",
+          "nominal": 35000000
+        },
+        {
+          "tanggal": "2026-07-04",
+          "keterangan": "TRANSFER MASUK",
+          "jenis": "kredit",
+          "nominal": 175000
+        },
+        {
+          "tanggal": "2026-07-10",
+          "keterangan": "ANGSURAN KPR PT BANK CAKRAWALA NUSANTARA TBK",
+          "jenis": "debit",
+          "nominal": 2500000
+        },
+        {
+          "tanggal": "2026-07-12",
+          "keterangan": "CICILAN KENDARAAN PT ANDALAN FINANCE",
+          "jenis": "debit",
+          "nominal": 1500000
+        },
+        {
+          "tanggal": "2026-07-17",
+          "keterangan": "BELANJA BULANAN",
+          "jenis": "debit",
+          "nominal": 7000000
+        },
+        {
+          "tanggal": "2026-07-19",
+          "keterangan": "BAYAR LISTRIK DAN AIR",
+          "jenis": "debit",
+          "nominal": 1400000
+        },
+        {
+          "tanggal": "2026-07-20",
+          "keterangan": "TARIK TUNAI",
+          "jenis": "debit",
+          "nominal": 2800000
+        },
+        {
+          "tanggal": "2026-07-25",
+          "keterangan": "GAJI BULANAN PT BINTANG PROPERTI SELARAS",
+          "jenis": "kredit",
+          "nominal": 35000000
+        },
+        {
+          "tanggal": "2026-08-07",
+          "keterangan": "TRANSFER MASUK",
+          "jenis": "kredit",
+          "nominal": 700000
+        },
+        {
+          "tanggal": "2026-08-11",
+          "keterangan": "ANGSURAN KPR PT BANK CAKRAWALA NUSANTARA TBK",
+          "jenis": "debit",
+          "nominal": 2500000
+        },
+        {
+          "tanggal": "2026-08-12",
+          "keterangan": "CICILAN KENDARAAN PT ANDALAN FINANCE",
+          "jenis": "debit",
+          "nominal": 1500000
+        },
+        {
+          "tanggal": "2026-08-15",
+          "keterangan": "BELANJA BULANAN",
+          "jenis": "debit",
+          "nominal": 7000000
+        },
+        {
+          "tanggal": "2026-08-18",
+          "keterangan": "BAYAR LISTRIK DAN AIR",
+          "jenis": "debit",
+          "nominal": 1400000
+        },
+        {
+          "tanggal": "2026-08-22",
+          "keterangan": "TARIK TUNAI",
+          "jenis": "debit",
+          "nominal": 2800000
+        },
+        {
+          "tanggal": "2026-08-25",
+          "keterangan": "GAJI BULANAN PT BINTANG PROPERTI SELARAS",
+          "jenis": "kredit",
+          "nominal": 35000000
+        }
+      ]
+    },
+    "RiwayatKredit": {
+      "fasilitas": [
+        {
+          "pemberi": "PT Bank Cakrawala Nusantara Tbk",
+          "cicilan_bulanan": 2500000,
+          "sisa_pinjaman": 80000000,
+          "kolektibilitas": 1,
+          "status": "aktif"
+        }
+      ]
+    },
+    "Appraisal": {
+      "nilai_pasar": 1250000000
+    }
+  },
+  "temuan": [
+    "CICILAN_TERSEMBUNYI"
+  ],
+  "rekomendasi": "perlu_data",
+  "dsr": 0.3622,
+  "ltv": 0.8
+}

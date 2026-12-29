@@ -1,0 +1,137 @@
+{
+  "ekstraksi": {
+    "Formulir": {
+      "nama": "Kartika Sari",
+      "jumlah_pinjaman": 800000000,
+      "tenor_bulan": 180,
+      "harga_rumah": 1000000000,
+      "bunga_tahunan": 0.085,
+      "gaji_bersih_dinyatakan": 30000000,
+      "cicilan_lain_dinyatakan": 1500000
+    },
+    "SlipGaji": {
+      "nama": "Kartika Sari",
+      "perusahaan": "PT Sentral Distribusi Mandiri",
+      "gaji_bersih": 30000000
+    },
+    "Mutasi": {
+      "transaksi": [
+        {
+          "tanggal": "2026-06-04",
+          "keterangan": "TRANSFER MASUK",
+          "jenis": "kredit",
+          "nominal": 300000
+        },
+        {
+          "tanggal": "2026-06-17",
+          "keterangan": "BELANJA BULANAN",
+          "jenis": "debit",
+          "nominal": 6000000
+        },
+        {
+          "tanggal": "2026-06-19",
+          "keterangan": "BAYAR LISTRIK DAN AIR",
+          "jenis": "debit",
+          "nominal": 1200000
+        },
+        {
+          "tanggal": "2026-06-21",
+          "keterangan": "TARIK TUNAI",
+          "jenis": "debit",
+          "nominal": 2400000
+        },
+        {
+          "tanggal": "2026-06-25",
+          "keterangan": "GAJI BULANAN PT SENTRAL DISTRIBUSI MANDIRI",
+          "jenis": "kredit",
+          "nominal": 30000000
+        },
+        {
+          "tanggal": "2026-07-04",
+          "keterangan": "TRANSFER MASUK",
+          "jenis": "kredit",
+          "nominal": 150000
+        },
+        {
+          "tanggal": "2026-07-16",
+          "keterangan": "BELANJA BULANAN",
+          "jenis": "debit",
+          "nominal": 6000000
+        },
+        {
+          "tanggal": "2026-07-19",
+          "keterangan": "BAYAR LISTRIK DAN AIR",
+          "jenis": "debit",
+          "nominal": 1200000
+        },
+        {
+          "tanggal": "2026-07-20",
+          "keterangan": "TARIK TUNAI",
+          "jenis": "debit",
+          "nominal": 2400000
+        },
+        {
+          "tanggal": "2026-07-25",
+          "keterangan": "GAJI BULANAN PT SENTRAL DISTRIBUSI MANDIRI",
+          "jenis": "kredit",
+          "nominal": 30000000
+        },
+        {
+          "tanggal": "2026-08-05",
+          "keterangan": "TRANSFER MASUK",
+          "jenis": "kredit",
+          "nominal": 150000
+        },
+        {
+          "tanggal": "2026-08-17",
+          "keterangan": "BELANJA BULANAN",
+          "jenis": "debit",
+          "nominal": 6000000
+        },
+        {
+          "tanggal": "2026-08-18",
+          "keterangan": "BAYAR LISTRIK DAN AIR",
+          "jenis": "debit",
+          "nominal": 1200000
+        },
+        {
+          "tanggal": "2026-08-20",
+          "keterangan": "TARIK TUNAI",
+          "jenis": "debit",
+          "nominal": 2400000
+        },
+        {
+          "tanggal": "2026-08-25",
+          "keterangan": "GAJI BULANAN PT SENTRAL DISTRIBUSI MANDIRI",
+          "jenis": "kredit",
+          "nominal": 30000000
+        }
+      ]
+    },
+    "RiwayatKredit": {
+      "fasilitas": [
+        {
+          "pemberi": "PT Bank Amanah Raya Tbk",
+          "cicilan_bulanan": 1500000,
+          "sisa_pinjaman": 45000000,
+          "kolektibilitas": 1,
+          "status": "aktif"
+        },
+        {
+          "pemberi": "PT Bank Cakrawala Nusantara Tbk",
+          "cicilan_bulanan": 500000,
+          "sisa_pinjaman": 0,
+          "kolektibilitas": 1,
+          "status": "lunas"
+        }
+      ]
+    },
+    "Appraisal": {
+      "nilai_pasar": 1000000000
+    }
+  },
+  "temuan": [],
+  "rekomendasi": "layak",
+  "dsr": 0.3126,
+  "ltv": 0.8
+}

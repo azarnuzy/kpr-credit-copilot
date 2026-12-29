@@ -1,0 +1,125 @@
+{
+  "ekstraksi": {
+    "Formulir": {
+      "nama": "Utami Kusuma",
+      "jumlah_pinjaman": 700000000,
+      "tenor_bulan": 180,
+      "harga_rumah": 1100000000,
+      "bunga_tahunan": 0.085,
+      "gaji_bersih_dinyatakan": 25000000,
+      "cicilan_lain_dinyatakan": 0
+    },
+    "SlipGaji": {
+      "nama": "Utami Kusuma",
+      "perusahaan": "PT Lestari Agro Makmur",
+      "gaji_bersih": 25000000
+    },
+    "Mutasi": {
+      "transaksi": [
+        {
+          "tanggal": "2026-06-06",
+          "keterangan": "TRANSFER MASUK",
+          "jenis": "kredit",
+          "nominal": 300000
+        },
+        {
+          "tanggal": "2026-06-16",
+          "keterangan": "BELANJA BULANAN",
+          "jenis": "debit",
+          "nominal": 4000000
+        },
+        {
+          "tanggal": "2026-06-18",
+          "keterangan": "BAYAR LISTRIK DAN AIR",
+          "jenis": "debit",
+          "nominal": 800000
+        },
+        {
+          "tanggal": "2026-06-21",
+          "keterangan": "TARIK TUNAI",
+          "jenis": "debit",
+          "nominal": 1600000
+        },
+        {
+          "tanggal": "2026-06-25",
+          "keterangan": "GAJI BULANAN PT LESTARI AGRO MAKMUR",
+          "jenis": "kredit",
+          "nominal": 20000000
+        },
+        {
+          "tanggal": "2026-07-07",
+          "keterangan": "TRANSFER MASUK",
+          "jenis": "kredit",
+          "nominal": 300000
+        },
+        {
+          "tanggal": "2026-07-16",
+          "keterangan": "BELANJA BULANAN",
+          "jenis": "debit",
+          "nominal": 4000000
+        },
+        {
+          "tanggal": "2026-07-19",
+          "keterangan": "BAYAR LISTRIK DAN AIR",
+          "jenis": "debit",
+          "nominal": 800000
+        },
+        {
+          "tanggal": "2026-07-21",
+          "keterangan": "TARIK TUNAI",
+          "jenis": "debit",
+          "nominal": 1600000
+        },
+        {
+          "tanggal": "2026-07-25",
+          "keterangan": "GAJI BULANAN PT LESTARI AGRO MAKMUR",
+          "jenis": "kredit",
+          "nominal": 20000000
+        },
+        {
+          "tanggal": "2026-08-04",
+          "keterangan": "TRANSFER MASUK",
+          "jenis": "kredit",
+          "nominal": 100000
+        },
+        {
+          "tanggal": "2026-08-16",
+          "keterangan": "BELANJA BULANAN",
+          "jenis": "debit",
+          "nominal": 4000000
+        },
+        {
+          "tanggal": "2026-08-19",
+          "keterangan": "BAYAR LISTRIK DAN AIR",
+          "jenis": "debit",
+          "nominal": 800000
+        },
+        {
+          "tanggal": "2026-08-22",
+          "keterangan": "TARIK TUNAI",
+          "jenis": "debit",
+          "nominal": 1600000
+        },
+        {
+          "tanggal": "2026-08-25",
+          "keterangan": "GAJI BULANAN PT LESTARI AGRO MAKMUR",
+          "jenis": "kredit",
+          "nominal": 20000000
+        }
+      ]
+    },
+    "RiwayatKredit": {
+      "fasilitas": []
+    },
+    "Appraisal": {
+      "nilai_pasar": 900000000
+    }
+  },
+  "temuan": [
+    "GAJI_TIDAK_COCOK",
+    "AGUNAN_KURANG"
+  ],
+  "rekomendasi": "perlu_data",
+  "dsr": 0.3447,
+  "ltv": 0.7778
+}

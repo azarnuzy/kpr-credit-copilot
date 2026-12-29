@@ -1,0 +1,124 @@
+{
+  "ekstraksi": {
+    "Formulir": {
+      "nama": "Taufik Hidayat",
+      "jumlah_pinjaman": 900000000,
+      "tenor_bulan": 180,
+      "harga_rumah": 1125000000,
+      "bunga_tahunan": 0.085,
+      "gaji_bersih_dinyatakan": 30000000,
+      "cicilan_lain_dinyatakan": 0
+    },
+    "SlipGaji": {
+      "nama": "Taufik Hidayat",
+      "perusahaan": "PT Bintang Properti Selaras",
+      "gaji_bersih": 30000000
+    },
+    "Mutasi": {
+      "transaksi": [
+        {
+          "tanggal": "2026-06-04",
+          "keterangan": "TRANSFER MASUK",
+          "jenis": "kredit",
+          "nominal": 400000
+        },
+        {
+          "tanggal": "2026-06-17",
+          "keterangan": "BELANJA BULANAN",
+          "jenis": "debit",
+          "nominal": 4000000
+        },
+        {
+          "tanggal": "2026-06-18",
+          "keterangan": "BAYAR LISTRIK DAN AIR",
+          "jenis": "debit",
+          "nominal": 800000
+        },
+        {
+          "tanggal": "2026-06-21",
+          "keterangan": "TARIK TUNAI",
+          "jenis": "debit",
+          "nominal": 1600000
+        },
+        {
+          "tanggal": "2026-06-25",
+          "keterangan": "GAJI BULANAN PT BINTANG PROPERTI SELARAS",
+          "jenis": "kredit",
+          "nominal": 20000000
+        },
+        {
+          "tanggal": "2026-07-04",
+          "keterangan": "TRANSFER MASUK",
+          "jenis": "kredit",
+          "nominal": 200000
+        },
+        {
+          "tanggal": "2026-07-16",
+          "keterangan": "BELANJA BULANAN",
+          "jenis": "debit",
+          "nominal": 4000000
+        },
+        {
+          "tanggal": "2026-07-19",
+          "keterangan": "BAYAR LISTRIK DAN AIR",
+          "jenis": "debit",
+          "nominal": 800000
+        },
+        {
+          "tanggal": "2026-07-21",
+          "keterangan": "TARIK TUNAI",
+          "jenis": "debit",
+          "nominal": 1600000
+        },
+        {
+          "tanggal": "2026-07-25",
+          "keterangan": "GAJI BULANAN PT BINTANG PROPERTI SELARAS",
+          "jenis": "kredit",
+          "nominal": 20000000
+        },
+        {
+          "tanggal": "2026-08-04",
+          "keterangan": "TRANSFER MASUK",
+          "jenis": "kredit",
+          "nominal": 400000
+        },
+        {
+          "tanggal": "2026-08-16",
+          "keterangan": "BELANJA BULANAN",
+          "jenis": "debit",
+          "nominal": 4000000
+        },
+        {
+          "tanggal": "2026-08-19",
+          "keterangan": "BAYAR LISTRIK DAN AIR",
+          "jenis": "debit",
+          "nominal": 800000
+        },
+        {
+          "tanggal": "2026-08-21",
+          "keterangan": "TARIK TUNAI",
+          "jenis": "debit",
+          "nominal": 1600000
+        },
+        {
+          "tanggal": "2026-08-25",
+          "keterangan": "GAJI BULANAN PT BINTANG PROPERTI SELARAS",
+          "jenis": "kredit",
+          "nominal": 20000000
+        }
+      ]
+    },
+    "RiwayatKredit": {
+      "fasilitas": []
+    },
+    "Appraisal": {
+      "nilai_pasar": 1125000000
+    }
+  },
+  "temuan": [
+    "GAJI_TIDAK_COCOK"
+  ],
+  "rekomendasi": "tidak_layak",
+  "dsr": 0.4431,
+  "ltv": 0.8
+}

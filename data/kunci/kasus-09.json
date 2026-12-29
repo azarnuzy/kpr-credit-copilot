@@ -1,0 +1,150 @@
+{
+  "ekstraksi": {
+    "Formulir": {
+      "nama": "Eko Wibowo",
+      "jumlah_pinjaman": 800000000,
+      "tenor_bulan": 180,
+      "harga_rumah": 1000000000,
+      "bunga_tahunan": 0.085,
+      "gaji_bersih_dinyatakan": 25000000,
+      "cicilan_lain_dinyatakan": 1500000
+    },
+    "SlipGaji": {
+      "nama": "Eko Wibowo",
+      "perusahaan": "PT Cipta Karsa Digital",
+      "gaji_bersih": 25000000
+    },
+    "Mutasi": {
+      "transaksi": [
+        {
+          "tanggal": "2026-06-07",
+          "keterangan": "TRANSFER MASUK",
+          "jenis": "kredit",
+          "nominal": 375000
+        },
+        {
+          "tanggal": "2026-06-11",
+          "keterangan": "ANGSURAN KPR PT BANK AMANAH RAYA TBK",
+          "jenis": "debit",
+          "nominal": 1500000
+        },
+        {
+          "tanggal": "2026-06-17",
+          "keterangan": "BELANJA BULANAN",
+          "jenis": "debit",
+          "nominal": 5000000
+        },
+        {
+          "tanggal": "2026-06-18",
+          "keterangan": "BAYAR LISTRIK DAN AIR",
+          "jenis": "debit",
+          "nominal": 1000000
+        },
+        {
+          "tanggal": "2026-06-21",
+          "keterangan": "TARIK TUNAI",
+          "jenis": "debit",
+          "nominal": 2000000
+        },
+        {
+          "tanggal": "2026-06-25",
+          "keterangan": "GAJI BULANAN PT CIPTA KARSA DIGITAL",
+          "jenis": "kredit",
+          "nominal": 25000000
+        },
+        {
+          "tanggal": "2026-07-04",
+          "keterangan": "TRANSFER MASUK",
+          "jenis": "kredit",
+          "nominal": 250000
+        },
+        {
+          "tanggal": "2026-07-10",
+          "keterangan": "ANGSURAN KPR PT BANK AMANAH RAYA TBK",
+          "jenis": "debit",
+          "nominal": 1500000
+        },
+        {
+          "tanggal": "2026-07-15",
+          "keterangan": "BELANJA BULANAN",
+          "jenis": "debit",
+          "nominal": 5000000
+        },
+        {
+          "tanggal": "2026-07-19",
+          "keterangan": "BAYAR LISTRIK DAN AIR",
+          "jenis": "debit",
+          "nominal": 1000000
+        },
+        {
+          "tanggal": "2026-07-20",
+          "keterangan": "TARIK TUNAI",
+          "jenis": "debit",
+          "nominal": 2000000
+        },
+        {
+          "tanggal": "2026-07-25",
+          "keterangan": "GAJI BULANAN PT CIPTA KARSA DIGITAL",
+          "jenis": "kredit",
+          "nominal": 25000000
+        },
+        {
+          "tanggal": "2026-08-07",
+          "keterangan": "TRANSFER MASUK",
+          "jenis": "kredit",
+          "nominal": 250000
+        },
+        {
+          "tanggal": "2026-08-10",
+          "keterangan": "ANGSURAN KPR PT BANK AMANAH RAYA TBK",
+          "jenis": "debit",
+          "nominal": 1500000
+        },
+        {
+          "tanggal": "2026-08-16",
+          "keterangan": "BELANJA BULANAN",
+          "jenis": "debit",
+          "nominal": 5000000
+        },
+        {
+          "tanggal": "2026-08-18",
+          "keterangan": "BAYAR LISTRIK DAN AIR",
+          "jenis": "debit",
+          "nominal": 1000000
+        },
+        {
+          "tanggal": "2026-08-20",
+          "keterangan": "TARIK TUNAI",
+          "jenis": "debit",
+          "nominal": 2000000
+        },
+        {
+          "tanggal": "2026-08-25",
+          "keterangan": "GAJI BULANAN PT CIPTA KARSA DIGITAL",
+          "jenis": "kredit",
+          "nominal": 25000000
+        }
+      ]
+    },
+    "RiwayatKredit": {
+      "fasilitas": [
+        {
+          "pemberi": "PT Bank Amanah Raya Tbk",
+          "cicilan_bulanan": 1500000,
+          "sisa_pinjaman": 40000000,
+          "kolektibilitas": 2,
+          "status": "aktif"
+        }
+      ]
+    },
+    "Appraisal": {
+      "nilai_pasar": 1000000000
+    }
+  },
+  "temuan": [
+    "TUNGGAKAN"
+  ],
+  "rekomendasi": "perlu_data",
+  "dsr": 0.3751,
+  "ltv": 0.8
+}

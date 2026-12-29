@@ -1,0 +1,32 @@
+{
+  "ekstraksi": {
+    "Formulir": {
+      "nama": "Nurul Hidayah",
+      "jumlah_pinjaman": 720000000,
+      "tenor_bulan": 180,
+      "harga_rumah": 1100000000,
+      "bunga_tahunan": 0.085,
+      "gaji_bersih_dinyatakan": 30000000,
+      "cicilan_lain_dinyatakan": 0
+    },
+    "SlipGaji": {
+      "nama": "Nurul Hidayah",
+      "perusahaan": "PT Karya Baja Mandiri",
+      "gaji_bersih": 30000000
+    },
+    "Mutasi": null,
+    "RiwayatKredit": {
+      "fasilitas": []
+    },
+    "Appraisal": {
+      "nilai_pasar": 900000000
+    }
+  },
+  "temuan": [
+    "AGUNAN_KURANG",
+    "DOKUMEN_HILANG"
+  ],
+  "rekomendasi": "perlu_data",
+  "dsr": 0.2363,
+  "ltv": 0.8
+}

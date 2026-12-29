@@ -1,0 +1,122 @@
+{
+  "ekstraksi": {
+    "Formulir": {
+      "nama": "Sari Handayani",
+      "jumlah_pinjaman": 800000000,
+      "tenor_bulan": 180,
+      "harga_rumah": 1000000000,
+      "bunga_tahunan": 0.085,
+      "gaji_bersih_dinyatakan": 25000000,
+      "cicilan_lain_dinyatakan": 0
+    },
+    "SlipGaji": {
+      "nama": "Sari Handayani",
+      "perusahaan": "PT Graha Medika Utama",
+      "gaji_bersih": 25000000
+    },
+    "Mutasi": {
+      "transaksi": [
+        {
+          "tanggal": "2026-06-07",
+          "keterangan": "TRANSFER MASUK",
+          "jenis": "kredit",
+          "nominal": 500000
+        },
+        {
+          "tanggal": "2026-06-15",
+          "keterangan": "BELANJA BULANAN",
+          "jenis": "debit",
+          "nominal": 5000000
+        },
+        {
+          "tanggal": "2026-06-19",
+          "keterangan": "BAYAR LISTRIK DAN AIR",
+          "jenis": "debit",
+          "nominal": 1000000
+        },
+        {
+          "tanggal": "2026-06-21",
+          "keterangan": "TARIK TUNAI",
+          "jenis": "debit",
+          "nominal": 2000000
+        },
+        {
+          "tanggal": "2026-06-25",
+          "keterangan": "GAJI BULANAN PT GRAHA MEDIKA UTAMA",
+          "jenis": "kredit",
+          "nominal": 25000000
+        },
+        {
+          "tanggal": "2026-07-07",
+          "keterangan": "TRANSFER MASUK",
+          "jenis": "kredit",
+          "nominal": 500000
+        },
+        {
+          "tanggal": "2026-07-17",
+          "keterangan": "BELANJA BULANAN",
+          "jenis": "debit",
+          "nominal": 5000000
+        },
+        {
+          "tanggal": "2026-07-18",
+          "keterangan": "BAYAR LISTRIK DAN AIR",
+          "jenis": "debit",
+          "nominal": 1000000
+        },
+        {
+          "tanggal": "2026-07-21",
+          "keterangan": "TARIK TUNAI",
+          "jenis": "debit",
+          "nominal": 2000000
+        },
+        {
+          "tanggal": "2026-07-25",
+          "keterangan": "GAJI BULANAN PT GRAHA MEDIKA UTAMA",
+          "jenis": "kredit",
+          "nominal": 25000000
+        },
+        {
+          "tanggal": "2026-08-06",
+          "keterangan": "TRANSFER MASUK",
+          "jenis": "kredit",
+          "nominal": 250000
+        },
+        {
+          "tanggal": "2026-08-16",
+          "keterangan": "BELANJA BULANAN",
+          "jenis": "debit",
+          "nominal": 5000000
+        },
+        {
+          "tanggal": "2026-08-19",
+          "keterangan": "BAYAR LISTRIK DAN AIR",
+          "jenis": "debit",
+          "nominal": 1000000
+        },
+        {
+          "tanggal": "2026-08-20",
+          "keterangan": "TARIK TUNAI",
+          "jenis": "debit",
+          "nominal": 2000000
+        },
+        {
+          "tanggal": "2026-08-25",
+          "keterangan": "GAJI BULANAN PT GRAHA MEDIKA UTAMA",
+          "jenis": "kredit",
+          "nominal": 25000000
+        }
+      ]
+    },
+    "RiwayatKredit": {
+      "fasilitas": []
+    },
+    "Appraisal": null
+  },
+  "temuan": [
+    "DOKUMEN_HILANG"
+  ],
+  "rekomendasi": "perlu_data",
+  "dsr": 0.3151,
+  "ltv": null
+}

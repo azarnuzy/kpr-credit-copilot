@@ -1,0 +1,122 @@
+{
+  "ekstraksi": {
+    "Formulir": {
+      "nama": "Citra Lestari",
+      "jumlah_pinjaman": 792000000,
+      "tenor_bulan": 180,
+      "harga_rumah": 880000000,
+      "bunga_tahunan": 0.085,
+      "gaji_bersih_dinyatakan": 22000000,
+      "cicilan_lain_dinyatakan": 0
+    },
+    "SlipGaji": {
+      "nama": "Citra Lestari",
+      "perusahaan": "PT Samudra Teknologi Nusantara",
+      "gaji_bersih": 22000000
+    },
+    "Mutasi": {
+      "transaksi": [
+        {
+          "tanggal": "2026-06-05",
+          "keterangan": "TRANSFER MASUK",
+          "jenis": "kredit",
+          "nominal": 110000
+        },
+        {
+          "tanggal": "2026-06-15",
+          "keterangan": "BELANJA BULANAN",
+          "jenis": "debit",
+          "nominal": 4400000
+        },
+        {
+          "tanggal": "2026-06-18",
+          "keterangan": "BAYAR LISTRIK DAN AIR",
+          "jenis": "debit",
+          "nominal": 880000
+        },
+        {
+          "tanggal": "2026-06-21",
+          "keterangan": "TARIK TUNAI",
+          "jenis": "debit",
+          "nominal": 1760000
+        },
+        {
+          "tanggal": "2026-06-25",
+          "keterangan": "GAJI BULANAN PT SAMUDRA TEKNOLOGI NUSANTARA",
+          "jenis": "kredit",
+          "nominal": 22000000
+        },
+        {
+          "tanggal": "2026-07-04",
+          "keterangan": "TRANSFER MASUK",
+          "jenis": "kredit",
+          "nominal": 440000
+        },
+        {
+          "tanggal": "2026-07-15",
+          "keterangan": "BELANJA BULANAN",
+          "jenis": "debit",
+          "nominal": 4400000
+        },
+        {
+          "tanggal": "2026-07-18",
+          "keterangan": "BAYAR LISTRIK DAN AIR",
+          "jenis": "debit",
+          "nominal": 880000
+        },
+        {
+          "tanggal": "2026-07-22",
+          "keterangan": "TARIK TUNAI",
+          "jenis": "debit",
+          "nominal": 1760000
+        },
+        {
+          "tanggal": "2026-07-25",
+          "keterangan": "GAJI BULANAN PT SAMUDRA TEKNOLOGI NUSANTARA",
+          "jenis": "kredit",
+          "nominal": 22000000
+        },
+        {
+          "tanggal": "2026-08-07",
+          "keterangan": "TRANSFER MASUK",
+          "jenis": "kredit",
+          "nominal": 220000
+        },
+        {
+          "tanggal": "2026-08-16",
+          "keterangan": "BELANJA BULANAN",
+          "jenis": "debit",
+          "nominal": 4400000
+        },
+        {
+          "tanggal": "2026-08-19",
+          "keterangan": "BAYAR LISTRIK DAN AIR",
+          "jenis": "debit",
+          "nominal": 880000
+        },
+        {
+          "tanggal": "2026-08-22",
+          "keterangan": "TARIK TUNAI",
+          "jenis": "debit",
+          "nominal": 1760000
+        },
+        {
+          "tanggal": "2026-08-25",
+          "keterangan": "GAJI BULANAN PT SAMUDRA TEKNOLOGI NUSANTARA",
+          "jenis": "kredit",
+          "nominal": 22000000
+        }
+      ]
+    },
+    "RiwayatKredit": {
+      "fasilitas": []
+    },
+    "Appraisal": {
+      "nilai_pasar": 880000000
+    }
+  },
+  "temuan": [],
+  "rekomendasi": "layak",
+  "dsr": 0.3545,
+  "ltv": 0.9
+}

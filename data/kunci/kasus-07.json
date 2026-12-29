@@ -1,0 +1,130 @@
+{
+  "ekstraksi": {
+    "Formulir": {
+      "nama": "Galih Prasetyo",
+      "jumlah_pinjaman": 800000000,
+      "tenor_bulan": 180,
+      "harga_rumah": 1000000000,
+      "bunga_tahunan": 0.085,
+      "gaji_bersih_dinyatakan": 25000000,
+      "cicilan_lain_dinyatakan": 0
+    },
+    "SlipGaji": {
+      "nama": "Galih Prasetyo",
+      "perusahaan": "PT Nusantara Logistik Sejahtera",
+      "gaji_bersih": 25000000
+    },
+    "Mutasi": {
+      "transaksi": [
+        {
+          "tanggal": "2026-06-07",
+          "keterangan": "TRANSFER MASUK",
+          "jenis": "kredit",
+          "nominal": 375000
+        },
+        {
+          "tanggal": "2026-06-16",
+          "keterangan": "BELANJA BULANAN",
+          "jenis": "debit",
+          "nominal": 5000000
+        },
+        {
+          "tanggal": "2026-06-18",
+          "keterangan": "BAYAR LISTRIK DAN AIR",
+          "jenis": "debit",
+          "nominal": 1000000
+        },
+        {
+          "tanggal": "2026-06-20",
+          "keterangan": "TARIK TUNAI",
+          "jenis": "debit",
+          "nominal": 2000000
+        },
+        {
+          "tanggal": "2026-06-25",
+          "keterangan": "GAJI BULANAN PT NUSANTARA LOGISTIK SEJAHTERA",
+          "jenis": "kredit",
+          "nominal": 25000000
+        },
+        {
+          "tanggal": "2026-07-02",
+          "keterangan": "SETORAN TUNAI",
+          "jenis": "kredit",
+          "nominal": 15000000
+        },
+        {
+          "tanggal": "2026-07-04",
+          "keterangan": "TRANSFER MASUK",
+          "jenis": "kredit",
+          "nominal": 500000
+        },
+        {
+          "tanggal": "2026-07-17",
+          "keterangan": "BELANJA BULANAN",
+          "jenis": "debit",
+          "nominal": 5000000
+        },
+        {
+          "tanggal": "2026-07-18",
+          "keterangan": "BAYAR LISTRIK DAN AIR",
+          "jenis": "debit",
+          "nominal": 1000000
+        },
+        {
+          "tanggal": "2026-07-22",
+          "keterangan": "TARIK TUNAI",
+          "jenis": "debit",
+          "nominal": 2000000
+        },
+        {
+          "tanggal": "2026-07-25",
+          "keterangan": "GAJI BULANAN PT NUSANTARA LOGISTIK SEJAHTERA",
+          "jenis": "kredit",
+          "nominal": 25000000
+        },
+        {
+          "tanggal": "2026-08-05",
+          "keterangan": "TRANSFER MASUK",
+          "jenis": "kredit",
+          "nominal": 375000
+        },
+        {
+          "tanggal": "2026-08-16",
+          "keterangan": "BELANJA BULANAN",
+          "jenis": "debit",
+          "nominal": 5000000
+        },
+        {
+          "tanggal": "2026-08-18",
+          "keterangan": "BAYAR LISTRIK DAN AIR",
+          "jenis": "debit",
+          "nominal": 1000000
+        },
+        {
+          "tanggal": "2026-08-20",
+          "keterangan": "TARIK TUNAI",
+          "jenis": "debit",
+          "nominal": 2000000
+        },
+        {
+          "tanggal": "2026-08-25",
+          "keterangan": "GAJI BULANAN PT NUSANTARA LOGISTIK SEJAHTERA",
+          "jenis": "kredit",
+          "nominal": 25000000
+        }
+      ]
+    },
+    "RiwayatKredit": {
+      "fasilitas": []
+    },
+    "Appraisal": {
+      "nilai_pasar": 1000000000
+    }
+  },
+  "temuan": [
+    "SETORAN_TAK_WAJAR"
+  ],
+  "rekomendasi": "perlu_data",
+  "dsr": 0.3151,
+  "ltv": 0.8
+}

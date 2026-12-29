@@ -1,0 +1,158 @@
+{
+  "ekstraksi": {
+    "Formulir": {
+      "nama": "Hesti Lestyoningsih",
+      "jumlah_pinjaman": 800000000,
+      "tenor_bulan": 180,
+      "harga_rumah": 1200000000,
+      "bunga_tahunan": 0.085,
+      "gaji_bersih_dinyatakan": 30000000,
+      "cicilan_lain_dinyatakan": 2000000
+    },
+    "SlipGaji": {
+      "nama": "Hesti Lestyoningsih",
+      "perusahaan": "PT Graha Medika Utama",
+      "gaji_bersih": 30000000
+    },
+    "Mutasi": {
+      "transaksi": [
+        {
+          "tanggal": "2026-06-05",
+          "keterangan": "TRANSFER MASUK",
+          "jenis": "kredit",
+          "nominal": 150000
+        },
+        {
+          "tanggal": "2026-06-10",
+          "keterangan": "ANGSURAN KPR PT BANK CAKRAWALA NUSANTARA TBK",
+          "jenis": "debit",
+          "nominal": 2000000
+        },
+        {
+          "tanggal": "2026-06-16",
+          "keterangan": "BELANJA BULANAN",
+          "jenis": "debit",
+          "nominal": 6000000
+        },
+        {
+          "tanggal": "2026-06-19",
+          "keterangan": "BAYAR LISTRIK DAN AIR",
+          "jenis": "debit",
+          "nominal": 1200000
+        },
+        {
+          "tanggal": "2026-06-21",
+          "keterangan": "TARIK TUNAI",
+          "jenis": "debit",
+          "nominal": 2400000
+        },
+        {
+          "tanggal": "2026-06-25",
+          "keterangan": "GAJI BULANAN PT GRAHA MEDIKA UTAMA",
+          "jenis": "kredit",
+          "nominal": 30000000
+        },
+        {
+          "tanggal": "2026-07-03",
+          "keterangan": "SETORAN TUNAI",
+          "jenis": "kredit",
+          "nominal": 20000000
+        },
+        {
+          "tanggal": "2026-07-04",
+          "keterangan": "TRANSFER MASUK",
+          "jenis": "kredit",
+          "nominal": 600000
+        },
+        {
+          "tanggal": "2026-07-09",
+          "keterangan": "ANGSURAN KPR PT BANK CAKRAWALA NUSANTARA TBK",
+          "jenis": "debit",
+          "nominal": 2000000
+        },
+        {
+          "tanggal": "2026-07-16",
+          "keterangan": "BELANJA BULANAN",
+          "jenis": "debit",
+          "nominal": 6000000
+        },
+        {
+          "tanggal": "2026-07-19",
+          "keterangan": "BAYAR LISTRIK DAN AIR",
+          "jenis": "debit",
+          "nominal": 1200000
+        },
+        {
+          "tanggal": "2026-07-21",
+          "keterangan": "TARIK TUNAI",
+          "jenis": "debit",
+          "nominal": 2400000
+        },
+        {
+          "tanggal": "2026-07-25",
+          "keterangan": "GAJI BULANAN PT GRAHA MEDIKA UTAMA",
+          "jenis": "kredit",
+          "nominal": 30000000
+        },
+        {
+          "tanggal": "2026-08-07",
+          "keterangan": "TRANSFER MASUK",
+          "jenis": "kredit",
+          "nominal": 150000
+        },
+        {
+          "tanggal": "2026-08-11",
+          "keterangan": "ANGSURAN KPR PT BANK CAKRAWALA NUSANTARA TBK",
+          "jenis": "debit",
+          "nominal": 2000000
+        },
+        {
+          "tanggal": "2026-08-15",
+          "keterangan": "BELANJA BULANAN",
+          "jenis": "debit",
+          "nominal": 6000000
+        },
+        {
+          "tanggal": "2026-08-19",
+          "keterangan": "BAYAR LISTRIK DAN AIR",
+          "jenis": "debit",
+          "nominal": 1200000
+        },
+        {
+          "tanggal": "2026-08-21",
+          "keterangan": "TARIK TUNAI",
+          "jenis": "debit",
+          "nominal": 2400000
+        },
+        {
+          "tanggal": "2026-08-25",
+          "keterangan": "GAJI BULANAN PT GRAHA MEDIKA UTAMA",
+          "jenis": "kredit",
+          "nominal": 30000000
+        }
+      ]
+    },
+    "RiwayatKredit": {
+      "fasilitas": [
+        {
+          "pemberi": "PT Bank Cakrawala Nusantara Tbk",
+          "cicilan_bulanan": 2000000,
+          "sisa_pinjaman": 55000000,
+          "kolektibilitas": 2,
+          "status": "aktif"
+        }
+      ]
+    },
+    "Appraisal": {
+      "nilai_pasar": 1000000000
+    }
+  },
+  "temuan": [
+    "SETORAN_TAK_WAJAR",
+    "TUNGGAKAN",
+    "AGUNAN_KURANG"
+  ],
+  "rekomendasi": "perlu_data",
+  "dsr": 0.3293,
+  "ltv": 0.8
+}

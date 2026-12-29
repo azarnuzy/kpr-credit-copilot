@@ -1,0 +1,148 @@
+{
+  "ekstraksi": {
+    "Formulir": {
+      "nama": "Dewi Anggraini",
+      "jumlah_pinjaman": 900000000,
+      "tenor_bulan": 240,
+      "harga_rumah": 1200000000,
+      "bunga_tahunan": 0.09,
+      "gaji_bersih_dinyatakan": 30000000,
+      "cicilan_lain_dinyatakan": 2500000
+    },
+    "SlipGaji": {
+      "nama": "Dewi Anggraini",
+      "perusahaan": "PT Lestari Agro Makmur",
+      "gaji_bersih": 30000000
+    },
+    "Mutasi": {
+      "transaksi": [
+        {
+          "tanggal": "2026-06-07",
+          "keterangan": "TRANSFER MASUK",
+          "jenis": "kredit",
+          "nominal": 450000
+        },
+        {
+          "tanggal": "2026-06-11",
+          "keterangan": "ANGSURAN KPR PT BANK AMANAH RAYA TBK",
+          "jenis": "debit",
+          "nominal": 2500000
+        },
+        {
+          "tanggal": "2026-06-16",
+          "keterangan": "BELANJA BULANAN",
+          "jenis": "debit",
+          "nominal": 6000000
+        },
+        {
+          "tanggal": "2026-06-19",
+          "keterangan": "BAYAR LISTRIK DAN AIR",
+          "jenis": "debit",
+          "nominal": 1200000
+        },
+        {
+          "tanggal": "2026-06-20",
+          "keterangan": "TARIK TUNAI",
+          "jenis": "debit",
+          "nominal": 2400000
+        },
+        {
+          "tanggal": "2026-06-25",
+          "keterangan": "GAJI BULANAN PT LESTARI AGRO MAKMUR",
+          "jenis": "kredit",
+          "nominal": 30000000
+        },
+        {
+          "tanggal": "2026-07-07",
+          "keterangan": "TRANSFER MASUK",
+          "jenis": "kredit",
+          "nominal": 300000
+        },
+        {
+          "tanggal": "2026-07-09",
+          "keterangan": "ANGSURAN KPR PT BANK AMANAH RAYA TBK",
+          "jenis": "debit",
+          "nominal": 2500000
+        },
+        {
+          "tanggal": "2026-07-15",
+          "keterangan": "BELANJA BULANAN",
+          "jenis": "debit",
+          "nominal": 6000000
+        },
+        {
+          "tanggal": "2026-07-18",
+          "keterangan": "BAYAR LISTRIK DAN AIR",
+          "jenis": "debit",
+          "nominal": 1200000
+        },
+        {
+          "tanggal": "2026-07-20",
+          "keterangan": "TARIK TUNAI",
+          "jenis": "debit",
+          "nominal": 2400000
+        },
+        {
+          "tanggal": "2026-07-25",
+          "keterangan": "GAJI BULANAN PT LESTARI AGRO MAKMUR",
+          "jenis": "kredit",
+          "nominal": 30000000
+        },
+        {
+          "tanggal": "2026-08-07",
+          "keterangan": "TRANSFER MASUK",
+          "jenis": "kredit",
+          "nominal": 300000
+        },
+        {
+          "tanggal": "2026-08-11",
+          "keterangan": "ANGSURAN KPR PT BANK AMANAH RAYA TBK",
+          "jenis": "debit",
+          "nominal": 2500000
+        },
+        {
+          "tanggal": "2026-08-15",
+          "keterangan": "BELANJA BULANAN",
+          "jenis": "debit",
+          "nominal": 6000000
+        },
+        {
+          "tanggal": "2026-08-19",
+          "keterangan": "BAYAR LISTRIK DAN AIR",
+          "jenis": "debit",
+          "nominal": 1200000
+        },
+        {
+          "tanggal": "2026-08-21",
+          "keterangan": "TARIK TUNAI",
+          "jenis": "debit",
+          "nominal": 2400000
+        },
+        {
+          "tanggal": "2026-08-25",
+          "keterangan": "GAJI BULANAN PT LESTARI AGRO MAKMUR",
+          "jenis": "kredit",
+          "nominal": 30000000
+        }
+      ]
+    },
+    "RiwayatKredit": {
+      "fasilitas": [
+        {
+          "pemberi": "PT Bank Amanah Raya Tbk",
+          "cicilan_bulanan": 2500000,
+          "sisa_pinjaman": 60000000,
+          "kolektibilitas": 1,
+          "status": "aktif"
+        }
+      ]
+    },
+    "Appraisal": {
+      "nilai_pasar": 1200000000
+    }
+  },
+  "temuan": [],
+  "rekomendasi": "layak",
+  "dsr": 0.3533,
+  "ltv": 0.75
+}

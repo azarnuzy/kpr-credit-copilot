@@ -1,0 +1,122 @@
+{
+  "ekstraksi": {
+    "Formulir": {
+      "nama": "Ayu Wulandari",
+      "jumlah_pinjaman": 850000000,
+      "tenor_bulan": 200,
+      "harga_rumah": 1000000000,
+      "bunga_tahunan": 0.08,
+      "gaji_bersih_dinyatakan": 28000000,
+      "cicilan_lain_dinyatakan": 0
+    },
+    "SlipGaji": {
+      "nama": "Ayu Wulandari",
+      "perusahaan": "PT Sinar Pangan Nusantara",
+      "gaji_bersih": 28000000
+    },
+    "Mutasi": {
+      "transaksi": [
+        {
+          "tanggal": "2026-06-06",
+          "keterangan": "TRANSFER MASUK",
+          "jenis": "kredit",
+          "nominal": 560000
+        },
+        {
+          "tanggal": "2026-06-15",
+          "keterangan": "BELANJA BULANAN",
+          "jenis": "debit",
+          "nominal": 5600000
+        },
+        {
+          "tanggal": "2026-06-18",
+          "keterangan": "BAYAR LISTRIK DAN AIR",
+          "jenis": "debit",
+          "nominal": 1120000
+        },
+        {
+          "tanggal": "2026-06-20",
+          "keterangan": "TARIK TUNAI",
+          "jenis": "debit",
+          "nominal": 2240000
+        },
+        {
+          "tanggal": "2026-06-25",
+          "keterangan": "GAJI BULANAN PT SINAR PANGAN NUSANTARA",
+          "jenis": "kredit",
+          "nominal": 28000000
+        },
+        {
+          "tanggal": "2026-07-07",
+          "keterangan": "TRANSFER MASUK",
+          "jenis": "kredit",
+          "nominal": 280000
+        },
+        {
+          "tanggal": "2026-07-15",
+          "keterangan": "BELANJA BULANAN",
+          "jenis": "debit",
+          "nominal": 5600000
+        },
+        {
+          "tanggal": "2026-07-19",
+          "keterangan": "BAYAR LISTRIK DAN AIR",
+          "jenis": "debit",
+          "nominal": 1120000
+        },
+        {
+          "tanggal": "2026-07-20",
+          "keterangan": "TARIK TUNAI",
+          "jenis": "debit",
+          "nominal": 2240000
+        },
+        {
+          "tanggal": "2026-07-25",
+          "keterangan": "GAJI BULANAN PT SINAR PANGAN NUSANTARA",
+          "jenis": "kredit",
+          "nominal": 28000000
+        },
+        {
+          "tanggal": "2026-08-07",
+          "keterangan": "TRANSFER MASUK",
+          "jenis": "kredit",
+          "nominal": 420000
+        },
+        {
+          "tanggal": "2026-08-15",
+          "keterangan": "BELANJA BULANAN",
+          "jenis": "debit",
+          "nominal": 5600000
+        },
+        {
+          "tanggal": "2026-08-18",
+          "keterangan": "BAYAR LISTRIK DAN AIR",
+          "jenis": "debit",
+          "nominal": 1120000
+        },
+        {
+          "tanggal": "2026-08-21",
+          "keterangan": "TARIK TUNAI",
+          "jenis": "debit",
+          "nominal": 2240000
+        },
+        {
+          "tanggal": "2026-08-25",
+          "keterangan": "GAJI BULANAN PT SINAR PANGAN NUSANTARA",
+          "jenis": "kredit",
+          "nominal": 28000000
+        }
+      ]
+    },
+    "RiwayatKredit": {
+      "fasilitas": []
+    },
+    "Appraisal": {
+      "nilai_pasar": 1200000000
+    }
+  },
+  "temuan": [],
+  "rekomendasi": "layak",
+  "dsr": 0.2753,
+  "ltv": 0.7083
+}

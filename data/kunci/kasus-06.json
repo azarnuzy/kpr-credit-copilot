@@ -1,0 +1,124 @@
+{
+  "ekstraksi": {
+    "Formulir": {
+      "nama": "Zaki Firmansyah",
+      "jumlah_pinjaman": 600000000,
+      "tenor_bulan": 180,
+      "harga_rumah": 750000000,
+      "bunga_tahunan": 0.085,
+      "gaji_bersih_dinyatakan": 25000000,
+      "cicilan_lain_dinyatakan": 0
+    },
+    "SlipGaji": {
+      "nama": "Zaki Firmansyah",
+      "perusahaan": "PT Prima Karya Konstruksi",
+      "gaji_bersih": 25000000
+    },
+    "Mutasi": {
+      "transaksi": [
+        {
+          "tanggal": "2026-06-05",
+          "keterangan": "TRANSFER MASUK",
+          "jenis": "kredit",
+          "nominal": 200000
+        },
+        {
+          "tanggal": "2026-06-16",
+          "keterangan": "BELANJA BULANAN",
+          "jenis": "debit",
+          "nominal": 4000000
+        },
+        {
+          "tanggal": "2026-06-18",
+          "keterangan": "BAYAR LISTRIK DAN AIR",
+          "jenis": "debit",
+          "nominal": 800000
+        },
+        {
+          "tanggal": "2026-06-20",
+          "keterangan": "TARIK TUNAI",
+          "jenis": "debit",
+          "nominal": 1600000
+        },
+        {
+          "tanggal": "2026-06-25",
+          "keterangan": "GAJI BULANAN PT PRIMA KARYA KONSTRUKSI",
+          "jenis": "kredit",
+          "nominal": 20000000
+        },
+        {
+          "tanggal": "2026-07-06",
+          "keterangan": "TRANSFER MASUK",
+          "jenis": "kredit",
+          "nominal": 100000
+        },
+        {
+          "tanggal": "2026-07-15",
+          "keterangan": "BELANJA BULANAN",
+          "jenis": "debit",
+          "nominal": 4000000
+        },
+        {
+          "tanggal": "2026-07-18",
+          "keterangan": "BAYAR LISTRIK DAN AIR",
+          "jenis": "debit",
+          "nominal": 800000
+        },
+        {
+          "tanggal": "2026-07-22",
+          "keterangan": "TARIK TUNAI",
+          "jenis": "debit",
+          "nominal": 1600000
+        },
+        {
+          "tanggal": "2026-07-25",
+          "keterangan": "GAJI BULANAN PT PRIMA KARYA KONSTRUKSI",
+          "jenis": "kredit",
+          "nominal": 20000000
+        },
+        {
+          "tanggal": "2026-08-05",
+          "keterangan": "TRANSFER MASUK",
+          "jenis": "kredit",
+          "nominal": 400000
+        },
+        {
+          "tanggal": "2026-08-15",
+          "keterangan": "BELANJA BULANAN",
+          "jenis": "debit",
+          "nominal": 4000000
+        },
+        {
+          "tanggal": "2026-08-18",
+          "keterangan": "BAYAR LISTRIK DAN AIR",
+          "jenis": "debit",
+          "nominal": 800000
+        },
+        {
+          "tanggal": "2026-08-20",
+          "keterangan": "TARIK TUNAI",
+          "jenis": "debit",
+          "nominal": 1600000
+        },
+        {
+          "tanggal": "2026-08-25",
+          "keterangan": "GAJI BULANAN PT PRIMA KARYA KONSTRUKSI",
+          "jenis": "kredit",
+          "nominal": 20000000
+        }
+      ]
+    },
+    "RiwayatKredit": {
+      "fasilitas": []
+    },
+    "Appraisal": {
+      "nilai_pasar": 750000000
+    }
+  },
+  "temuan": [
+    "GAJI_TIDAK_COCOK"
+  ],
+  "rekomendasi": "perlu_data",
+  "dsr": 0.2954,
+  "ltv": 0.8
+}
