@@ -6,3 +6,5 @@ __pycache__/
 
 ui/.state/
 data/scan/
+
+*.sqlite
