@@ -1,0 +1,9 @@
+{
+  "nama": "Vina Oktaviani",
+  "jumlah_pinjaman": 800000000,
+  "tenor_bulan": 180,
+  "harga_rumah": 1000000000,
+  "bunga_tahunan": 0.085,
+  "gaji_bersih_dinyatakan": 25000000,
+  "cicilan_lain_dinyatakan": 0
+}
