@@ -1,0 +1,9 @@
+{
+  "nama": "Dewi Anggraini",
+  "jumlah_pinjaman": 900000000,
+  "tenor_bulan": 240,
+  "harga_rumah": 1200000000,
+  "bunga_tahunan": 0.09,
+  "gaji_bersih_dinyatakan": 30000000,
+  "cicilan_lain_dinyatakan": 2500000
+}
