@@ -39,3 +39,25 @@ class IncomeState(TypedDict):
 class IncomeOutput(TypedDict):
     income: int | None
     findings: list
+
+
+class CreditHistoryState(TypedDict):
+    extracted: dict
+    existing_installments: int
+    max_collectibility: int
+    findings: list
+
+
+class CreditHistoryOutput(TypedDict):
+    existing_installments: int
+    max_collectibility: int
+    findings: list
+
+
+class CollateralState(TypedDict):
+    extracted: dict
+    findings: list
+
+
+class CollateralOutput(TypedDict):
+    findings: list
