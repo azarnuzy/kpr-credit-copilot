@@ -90,7 +90,7 @@ Folder `data/`, `generator/`, `tests/`, `eval/`, dan `ui/` disiapkan oleh bagian
 | model Pydantic untuk data dokumen, Temuan, atau Aturan | `schemas.py` | validasi data dan schema structured output ada di satu tempat |
 | schema state, output subgraph, atau reducer | `state.py` | semua schema state graph ada di satu modul |
 | teks prompt | `prompts.py` | prompt tidak tercampur dengan logika node |
-| daftar dokumen dan pembaca teks PDF | `documents.py` | pemetaan nama dokumen ke file dan schema ada di satu tempat |
+| daftar dokumen, pembaca PDF, dan pemeriksaan hasil baca | `documents.py` | pemetaan nama dokumen ke file dan schema ada di satu tempat |
 | namespace Store dan akses Aturan Analis | `memory.py` | akses Store ada di satu modul |
 | tool untuk graph tanya jawab | `tools.py` | tool dipisah dari node dan graph |
 | rumus atau aturan murni tanpa LLM dan tanpa LangGraph | `domain/` | mudah diuji dan tidak bergantung pada graph |
@@ -154,6 +154,7 @@ langgraph-checkpoint-sqlite==3.1.3
 langgraph-cli[inmem]==0.4.43
 pydantic==2.14.3
 pypdf==6.1.3
+pypdfium2==5.16.1
 pytest==9.2.0
 ```
 

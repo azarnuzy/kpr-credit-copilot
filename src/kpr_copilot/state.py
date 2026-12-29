@@ -23,3 +23,8 @@ class State(TypedDict, total=False):
     decision: dict | None
     correction_history: list
     applied_rules: list[str]
+
+
+class WorkerState(TypedDict):
+    application_dir: str
+    document: str

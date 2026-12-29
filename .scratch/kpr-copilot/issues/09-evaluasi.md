@@ -11,3 +11,4 @@
 - [ ] 30 berkas dengan kunci jawaban, termasuk berkas bersih
 - [ ] Seed sama menghasilkan berkas sama
 - [ ] Laporan deteksi per Temuan, alarm palsu, dan ketepatan ekstraksi
+- [ ] Akurasi model asli diukur pada PDF rapi dan varian scan

@@ -85,11 +85,12 @@ Pembagian kerja:
 Cakupan produk:
 
 - Hanya karyawan tetap dan KPR konvensional berbunga tetap dengan cicilan anuitas.
-- Dokumen berupa PDF berisi teks digital. Tata letaknya meniru dokumen publik, dengan nama bank dan perusahaan fiktif.
+- Dokumen berupa PDF, baik berteks digital maupun hasil scan atau foto yang miring, buram, atau berbayang. Tata letaknya meniru dokumen publik, dengan nama bank dan perusahaan fiktif.
 
 Alur graph:
 
 - Satu worker per dokumen dijalankan dengan `Send`. Tiap worker memakai structured output.
+- Worker mengirim file PDF utuh ke model yang bisa melihat halaman (VLM). Kode tidak mengekstrak teks lebih dulu. Engine PDF OpenRouter dikunci ke `native`.
 - Tiga subgraph: pendapatan, riwayat kredit, dan agunan. Hasilnya digabung dengan reducer.
 - Sesudah itu: cek silang, hitung DSR dan LTV, tentukan Rekomendasi, tulis draft memo, jeda review.
 - Jeda memakai `interrupt()`, bukan `NodeInterrupt`.
@@ -107,6 +108,7 @@ Aturan bisnis. Semua angka adalah contoh di konfigurasi, bukan kebijakan bank:
 - Temuan setoran: setoran bukan gaji lebih dari 50% gaji bulanan.
 - Temuan agunan: harga beli lebih dari 10% di atas nilai appraisal.
 - Temuan tunggakan: kolektibilitas (kelas kelancaran bayar, 1 sampai 5) 2 atau lebih.
+- Dokumen tidak terbaca: PDF rusak, model menyatakan angka wajib tidak bisa dibaca, atau mutasi yang memuat saldo awal dan akhir tidak cocok dengan jumlah transaksinya. Dokumen itu diperlakukan sama dengan dokumen hilang.
 - "tidak layak": DSR atau LTV melewati batas, atau kolektibilitas 3 atau lebih.
 - Jika tidak "tidak layak", "perlu data tambahan": ada dokumen hilang atau ada Temuan apa pun.
 - Selain itu "layak".
@@ -129,13 +131,14 @@ Penyimpanan dan layanan:
 - Untuk itu, graph menerima model dari luar (configuration atau context).
 - Test memeriksa Temuan, angka, Rekomendasi, dan perilaku jeda review. Test tidak memeriksa nama node atau teks bebas buatan LLM.
 - Test review mengirim koreksi dan Keputusan lewat cara resume yang sama dengan pemakaian asli.
-- Akurasi model asli diukur terpisah dengan 30 berkas di LangSmith: deteksi per jenis Temuan, alarm palsu, dan ketepatan angka ekstraksi.
+- Akurasi model asli diukur terpisah dengan 30 berkas di LangSmith: deteksi per jenis Temuan, alarm palsu, dan ketepatan angka ekstraksi. Pengukuran dilakukan dua kali: pada PDF rapi (`data/`) dan pada varian scan (`data/scan/`).
 - Repo belajar tidak punya test yang bisa dicontoh. Proyek ini memakai `pytest`.
 
 ## Out of Scope
 
 - Wiraswasta, KPR syariah, KPR subsidi, dan bunga mengambang.
-- OCR untuk hasil scan atau foto.
+- Mesin OCR terpisah. Halaman scan dibaca langsung oleh model.
+- File gambar lepas (JPG atau PNG). Masukan hanya PDF.
 - Koneksi ke SLIK, core banking, atau sistem bank mana pun.
 - Data nasabah atau dokumen internal asli.
 - Keputusan kredit otomatis.

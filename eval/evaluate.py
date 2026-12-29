@@ -372,7 +372,7 @@ def jalankan_langsmith(data_dir: Path, dataset_name: str) -> dict:
         peta_folder[k["id"]] = k["folder"]
         contoh.append(
             {
-                "id": str(uuid.uuid5(namespace, k["id"])),
+                "id": str(uuid.uuid5(namespace, f"{dataset_name}/{k['id']}")),
                 "inputs": {"id": k["id"]},
                 "outputs": k["kunci"],
             }

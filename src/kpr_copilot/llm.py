@@ -17,4 +17,5 @@ def get_llm(llm: Any) -> Any:
         tiktoken_model_name="gpt-4o",
         use_responses_api=False,
         temperature=0,
+        extra_body={"plugins": [{"id": "file-parser", "pdf": {"engine": "native"}}]},
     )

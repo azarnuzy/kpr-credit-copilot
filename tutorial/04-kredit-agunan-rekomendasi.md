@@ -545,6 +545,6 @@ Kamu bisa memeriksa hasil di Studio dengan berkas lengkap. Periksa `findings`, `
 - LTV error saat appraisal hilang: jangan membagi dengan `None`. `compute_ltv` mengembalikan `None` jika nilai pasar kosong.
 - Rekomendasi salah urutan: periksa `not_eligible` lebih dulu, lalu `needs_data` jika ada Temuan, lalu `eligible`. Tanpa formulir, kembalikan `needs_data` lebih dulu.
 - Batas `collateral_gap` tidak berpengaruh: subgraph `collateral` tidak memakai `context_schema=Context`, atau node tidak membaca `runtime.context.limits`.
-- `MISSING_DOCUMENT` tidak muncul untuk PDF rusak: `read_pdf_text` mengembalikan `None`, lalu worker mengembalikan `{name: None}`. Pastikan `check_documents` memeriksa nilai falsy, bukan hanya key yang tidak ada.
+- `MISSING_DOCUMENT` tidak muncul untuk PDF rusak: `read_pdf` mengembalikan `None`, lalu worker mengembalikan `{name: None}`. Pastikan `check_documents` memeriksa nilai falsy, bukan hanya key yang tidak ada.
 
 Setelah ticket 04, graph sudah menghitung semua angka dan Temuan. Ticket 05 akan menambah jeda review dengan `interrupt()`, koreksi Analis, dan Keputusan.

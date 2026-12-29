@@ -10,7 +10,7 @@ Kode yang memakai LLM hanya membaca dokumen dan menulis penjelasan. Kode biasa y
 
 ```mermaid
 flowchart TD
-    A["Berkas Pengajuan: 5 PDF"] --> B["Ekstraksi dokumen secara paralel dengan Send"]
+    A["Berkas Pengajuan: 5 PDF"] --> B["Ekstraksi paralel dengan Send: VLM membaca halaman PDF"]
     B --> C["Subgraph pendapatan"]
     B --> D["Subgraph riwayat kredit"]
     B --> E["Subgraph agunan"]
@@ -31,7 +31,8 @@ flowchart TD
 
 Penjelasan singkat:
 
-- Graph `kpr` membaca `formulir.json` dan lima PDF, lalu menjalankan tiga subgraph.
+- Graph `kpr` membaca lima PDF, lalu menjalankan tiga subgraph. File PDF dikirim utuh ke model, sehingga hasil scan dan foto juga bisa dibaca.
+- Dokumen yang tidak terbaca, atau mutasi yang saldonya tidak cocok, menjadi Temuan dokumen hilang.
 - Graph berhenti di `review` memakai `interrupt()`. Analis bisa mengoreksi angka atau mengambil Keputusan.
 - Koreksi menghitung ulang angka, Temuan, dan Rekomendasi. Riwayat koreksi mencatat nilai lama, nilai baru, dan alasan.
 - What-if mencoba tenor atau uang muka lain di thread baru. Berkas asli tidak berubah.
@@ -46,6 +47,7 @@ kpr-copilot/
 ├── generator/           # pembuat 30 Berkas Pengajuan sintetis dan kunci jawaban
 ├── data/berkas/         # 30 Berkas Pengajuan sintetis
 ├── data/kunci/          # kunci jawaban untuk test, eval, dan mode demo UI
+├── data/scan/           # varian scan, dibuat dengan --scan (tidak masuk git)
 ├── tests/               # test pytest dengan LLM tiruan
 ├── eval/                # skrip evaluasi dan laporannya
 ├── tutorial/            # tutorial langkah demi langkah
@@ -128,6 +130,9 @@ Semua perintah dijalankan dari root proyek dengan venv aktif.
 # Buat ulang 30 berkas sintetis dengan seed tetap
 python -m generator --seed 42
 
+# Buat varian scan di data/scan/ (miring, buram, tanpa lapisan teks)
+python -m generator --scan
+
 # Jalankan test tanpa API key
 pytest
 
@@ -136,6 +141,7 @@ python eval/evaluate.py --fake
 
 # Evaluasi model asli dan catat ke LangSmith
 python eval/evaluate.py
+python eval/evaluate.py --data data/scan --dataset kpr-copilot-eval-30-scan
 
 # Jalankan server LangGraph lokal
 langgraph dev
@@ -205,7 +211,9 @@ Semua data di `data/` dibuat oleh generator dengan seed 42. Seed yang sama selal
 ## Keterbatasan
 
 - Hanya karyawan tetap dan KPR konvensional dengan bunga tetap dan cicilan anuitas.
-- Hanya PDF dengan teks digital. Tidak ada OCR untuk scan atau foto.
+- Masukan hanya PDF. File JPG atau PNG lepas tidak didukung.
+- Model membaca halaman PDF secara visual. Pada scan yang buruk, model bisa salah membaca angka. Pemeriksaan saldo hanya berlaku untuk mutasi.
+- Model di `OPENROUTER_MODEL` harus menerima input file dan gambar.
 - Tidak ada koneksi ke SLIK, core banking, atau sistem bank.
 - Tidak ada login, hak akses, atau hosting cloud. UI hanya untuk demo lokal.
 - Keputusan kredit tetap ada di tangan Analis. Proyek ini bukan alat keputusan kredit otomatis.

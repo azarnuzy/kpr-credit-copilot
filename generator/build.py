@@ -1,6 +1,7 @@
 """Bangun data/berkas dan data/kunci dari skenario."""
 
 import json
+import random
 import shutil
 from pathlib import Path
 
@@ -12,6 +13,7 @@ from .pdfs import (
     render_riwayat,
     render_slip,
 )
+from .scan import jadikan_scan
 from .scenarios import build_cases
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -30,9 +32,13 @@ def _tulis_json(path: Path, data: dict) -> None:
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
-def generate(seed: int = 42, out_dir: str | Path | None = None) -> list[dict]:
-    """Tulis 30 berkas dan kuncinya. Hasil sama untuk seed yang sama."""
-    out = Path(out_dir) if out_dir is not None else ROOT / "data"
+def generate(seed: int = 42, out_dir: str | Path | None = None, scan: bool = False) -> list[dict]:
+    """Tulis 30 berkas dan kuncinya. Hasil sama untuk seed yang sama.
+
+    scan=True menulis PDF tiruan hasil scan. Folder default-nya data/scan.
+    """
+    default = ROOT / "data" / "scan" if scan else ROOT / "data"
+    out = Path(out_dir) if out_dir is not None else default
     berkas_root = out / "berkas"
     kunci_root = out / "kunci"
     for folder in (berkas_root, kunci_root):
@@ -53,6 +59,8 @@ def generate(seed: int = 42, out_dir: str | Path | None = None) -> list[dict]:
             if nama in missing:
                 continue
             render(case, folder / file_pdf)
+            if scan:
+                jadikan_scan(folder / file_pdf, random.Random(f"{seed}:{cid}:{file_pdf}"))
 
         kunci = {"ekstraksi": case["ekstraksi"]}
         kunci.update(hitung_kunci(case["ekstraksi"]))

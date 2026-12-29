@@ -40,12 +40,23 @@ python eval/evaluate.py
 Langkah yang dilakukan skrip:
 
 1. Skrip membuat dataset `kpr-copilot-eval-30` di LangSmith jika dataset itu belum ada.
-2. Skrip mengunggah 30 contoh. Tiap contoh memuat `id` berkas di input dan kunci jawaban di output. ID contoh tetap untuk seed yang sama.
+2. Skrip mengunggah 30 contoh. Tiap contoh memuat `id` berkas di input dan kunci jawaban di output. ID contoh tetap untuk nama dataset dan seed yang sama.
 3. Skrip menjalankan graph dengan model OpenRouter untuk setiap contoh.
 4. Skrip mencatat feedback berikut di LangSmith: `deteksi_<KODE>`, `alarm_palsu`, `temuan_tepat`, `rekomendasi_tepat`, `ekstraksi_field`, dan `ekstraksi_dokumen`.
 5. Skrip mencetak nama eksperimen, URL eksperimen, dan laporan yang sama dengan mode offline.
 
 Semua data sintetis. Jangan pakai data nasabah asli.
+
+## PDF hasil scan
+
+PDF di `data/` rapi dan berteks digital. Kasus nyata sering berupa scan atau foto. Ukur model asli pada keduanya, dengan nama dataset yang berbeda:
+
+```bash
+python -m generator --scan
+python eval/evaluate.py --data data/scan --dataset kpr-copilot-eval-30-scan
+```
+
+`--scan` menulis `data/scan/`: halaman berupa gambar yang miring, buram, berbayang, dan tanpa lapisan teks. Kunci jawabannya sama dengan `data/`, jadi selisih `ekstraksi_field` menunjukkan pengaruh kualitas gambar. Varian ini tidak mengubah tata letak dokumen. Mode `--fake` tidak membaca isi PDF, jadi hasilnya sama untuk kedua folder.
 
 ## Pilihan
 
