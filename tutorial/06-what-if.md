@@ -293,14 +293,21 @@ Test otomatis di `tests/` belum diperbarui ke nama bahasa Inggris yang baru. Per
 
 ### Hasil yang harus benar
 
-Ambil satu berkas, misalnya `kasus-01`, lalu jalankan sampai berhenti di review. Panggil `what_if` dengan `tenor_months` lebih pendek, misalnya 84, dan `down_payment=200000000`. Hasil yang harus benar:
+Cukup `data/berkas/kasus-01`. Jalankan sampai berhenti di review, lalu panggil `what_if` dengan `tenor_months=84` dan `down_payment=200000000`.
+
+| State | `dsr` (kira-kira) | `ltv` | `recommendation` |
+| --- | --- | --- | --- |
+| Thread asli | `0.3151` | `0.8` | `eligible` |
+| Cabang what-if | `0.5068` | `0.8` | `not_eligible` |
+
+`ltv` tidak berubah karena uang muka Rp200.000.000 menghasilkan pinjaman Rp800.000.000, sama dengan pinjaman asli. Hasil yang harus benar:
 
 - `branch["what_if"]` bernilai `True`.
 - `branch["extracted"]["application_form"]["tenor_months"]` sama dengan nilai baru.
 - `branch["extracted"]["application_form"]["loan_amount"]` sama dengan `house_price - down_payment`.
 - `branch["mortgage_installment"]` sama dengan `annuity_installment` untuk pinjaman dan tenor baru.
 - `branch["dsr"]` dan `branch["ltv"]` dihitung ulang dari angka baru.
-- `branch["recommendation"]` mengikuti batas `Context.limits`. Untuk tenor yang lebih pendek, DSR bisa naik dan Rekomendasi berubah menjadi `not_eligible`.
+- `branch["recommendation"]` mengikuti batas `Context.limits`.
 - `branch["findings"]` dihitung ulang dari `extracted` salinan. `MISSING_DOCUMENT` tetap muncul jika ada dokumen yang tidak ada di `extracted`.
 - `branch["decision"]` bernilai `None` dan `branch["correction_history"]` kosong.
 - Dokumen tidak dibaca ulang. LLM tidak dipanggil dengan `with_structured_output`. Hanya `write_memo` yang memanggil LLM untuk menulis memo cabang.

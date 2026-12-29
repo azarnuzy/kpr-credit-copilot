@@ -626,6 +626,10 @@ Teks perintah Analis bebas. Yang penting adalah model memilih aksi Trustcall yan
 
 Test otomatis di `tests/` belum diperbarui ke nama bahasa Inggris yang baru. Periksa secara manual dengan `rules_example.py` atau lewat LangGraph Studio.
 
+### Kasus yang dijalankan
+
+Cukup `data/berkas/kasus-01`. Dengan atau tanpa aturan, hasilnya harus tetap `dsr` sekitar `0.3151`, `ltv` `0.8`, `findings` kosong, dan `recommendation` `eligible`.
+
 ### Hasil yang harus benar
 
 - Setelah `propose` dan sebelum konfirmasi, `store.search(RULES_NAMESPACE)` masih kosong.

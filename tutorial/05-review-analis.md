@@ -297,7 +297,7 @@ print(state["memo"])
 conn.close()
 ```
 
-Nilai `net_salary` di contoh hanya ilustrasi. Ganti dengan angka yang benar untuk berkasmu. Setelah koreksi, periksa `correction_history`. Setelah Keputusan, periksa `decision` dan bagian akhir `memo`.
+Di `kasus-01`, gaji slip yang benar adalah `25000000`. Contoh ini sengaja mengubahnya menjadi `20000000` supaya hasil hitung ulang terlihat. Setelah koreksi, periksa `correction_history`. Setelah Keputusan, periksa `decision` dan bagian akhir `memo`.
 
 Catatan tentang `sqlite3.connect`:
 
@@ -362,6 +362,15 @@ Saat resume dengan `graph.stream(Command(resume=...), config, stream_mode="updat
 ## Jalankan dan periksa ticket 05
 
 Test otomatis di `tests/` belum diperbarui ke nama bahasa Inggris yang baru. Periksa secara manual lewat skrip di atas atau LangGraph Studio.
+
+### Kasus yang dijalankan
+
+Cukup `data/berkas/kasus-01`. Ticket 05 menguji alur review, bukan aturan per berkas.
+
+| Tahap | `income` | `dsr` (kira-kira) | Kode di `findings` | `recommendation` |
+| --- | --- | --- | --- | --- |
+| Sebelum koreksi | `25000000` | `0.3151` | kosong | `eligible` |
+| Setelah `net_salary` dikoreksi ke `20000000` | `20000000` | `0.3939` | `SALARY_MISMATCH` | `needs_data` |
 
 ### Hasil yang harus benar
 

@@ -277,7 +277,7 @@ Hasil yang diharapkan dari langkah 4 saat run pertama masih aktif: status run pe
 
 ## Jalankan dan periksa ticket 10
 
-Test otomatis di `tests/` belum diperbarui ke nama bahasa Inggris yang baru. Periksa server lokal dan skrip SDK secara manual.
+Test otomatis di `tests/` belum diperbarui ke nama bahasa Inggris yang baru. Periksa server lokal dan skrip SDK secara manual. Cukup `data/berkas/kasus-01`, karena ticket ini menguji server, bukan aturan.
 
 ### Lewat server lokal
 

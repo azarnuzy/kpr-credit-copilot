@@ -432,6 +432,10 @@ Kamu bisa melihat daftar tool yang dipanggil dengan memeriksa `ToolMessage.name`
 
 Test otomatis di `tests/` belum diperbarui ke nama bahasa Inggris yang baru. Periksa secara manual dengan `qa_example.py` atau lewat model tiruanmu sendiri.
 
+### Kasus yang dijalankan
+
+Cukup `data/berkas/kasus-01`. Jawaban harus menyebut DSR sekitar `0.3151` (31,51%) dan tidak ada Temuan. Jika ingin melihat model menjelaskan Temuan, ganti `application_dir` ke `data/berkas/kasus-06` (opsional).
+
 ### Hasil yang harus benar
 
 Pertanyaan "Berapa DSR?" dengan LLM tiruan yang memanggil `read_evidence` dan `calculate_installment`:
