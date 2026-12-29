@@ -10,6 +10,7 @@ def merge_dicts(left: dict, right: dict) -> dict:
 
 class State(TypedDict, total=False):
     application_dir: str
+    what_if: bool
     extracted: Annotated[dict, merge_dicts]
     income: int | None
     mortgage_installment: int | None

@@ -204,6 +204,8 @@ Buat file baru `src/kpr_copilot/whatif.py`.
 import uuid
 from copy import deepcopy
 
+from .context import Context
+
 
 def what_if(graph, config, *, tenor_months=None, down_payment=None, context=None) -> dict:
     snapshot = graph.get_state(config).values
@@ -238,7 +240,7 @@ def what_if(graph, config, *, tenor_months=None, down_payment=None, context=None
         "correction_history": [],
         "applied_rules": [],
     }
-    graph.invoke(branch_input, branch_config, context=context)
+    graph.invoke(branch_input, branch_config, context=context or Context())
     return graph.get_state(branch_config).values
 ```
 
@@ -249,7 +251,7 @@ Penjelasan bagian penting:
 - Jika `tenor_months` dan `down_payment` keduanya diisi, keduanya dipakai.
 - `branch_input` mengisi semua key awal. Kita butuh ini karena cabang melewati `prepare`. Tanpa nilai awal, key seperti `decision` dan `correction_history` tidak ada di state cabang.
 - `branch_config` memakai `thread_id` baru. Thread asli hanya dibaca lewat `get_state`.
-- `context` diteruskan ke `graph.invoke`. Dengan begitu, `Context(limits=...)` dan `Context(llm=...)` yang sama dipakai di cabang. Jika `context=None`, `write_memo` membuat model OpenRouter dari environment.
+- `context` diteruskan ke `graph.invoke`. Dengan begitu, `Context(limits=...)` dan `Context(llm=...)` yang sama dipakai di cabang. Jika `context=None`, `what_if` memakai `Context()` bawaan, lalu `write_memo` membuat model OpenRouter dari environment.
 - Nilai balik adalah `graph.get_state(branch_config).values`: dictionary state lengkap cabang. Isinya termasuk `dsr`, `ltv`, `mortgage_installment`, `findings`, `recommendation`, `memo`, `applied_rules`, dan `what_if: True`.
 
 Cabang tidak masuk ke `review`, jadi `graph.invoke` selesai tanpa `__interrupt__`. `decision` bernilai `None`, `correction_history` kosong, dan `memo` berisi draft baru untuk skema percobaan.
