@@ -1,0 +1,25 @@
+"""Graph state schemas and reducers."""
+
+import operator
+from typing import Annotated, TypedDict
+
+
+def merge_dicts(left: dict, right: dict) -> dict:
+    return {**(left or {}), **(right or {})}
+
+
+class State(TypedDict, total=False):
+    application_dir: str
+    extracted: Annotated[dict, merge_dicts]
+    income: int | None
+    mortgage_installment: int | None
+    existing_installments: int
+    max_collectibility: int
+    dsr: float | None
+    ltv: float | None
+    findings: Annotated[list, operator.add]
+    recommendation: str
+    memo: str
+    decision: dict | None
+    correction_history: list
+    applied_rules: list[str]
