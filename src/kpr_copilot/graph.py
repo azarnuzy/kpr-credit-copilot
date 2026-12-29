@@ -1,4 +1,4 @@
-"""KPR Copilot graph. Ticket 04: three parallel subgraphs and recommendation."""
+"""KPR Copilot graph. Ticket 05: review pause, correction, and Decision."""
 
 from langgraph.graph import END, START, StateGraph
 
@@ -6,6 +6,7 @@ from .context import Context
 from .nodes.assessment import calculate, determine_recommendation
 from .nodes.documents import check_documents, prepare, read_document, send_workers
 from .nodes.memo import write_memo
+from .nodes.review import close_memo, review
 from .state import State
 from .subgraphs.collateral import collateral_graph
 from .subgraphs.credit_history import credit_history_graph
@@ -23,6 +24,8 @@ def build_graph(checkpointer=None, store=None):
     builder.add_node("calculate", calculate)
     builder.add_node("determine_recommendation", determine_recommendation)
     builder.add_node("write_memo", write_memo)
+    builder.add_node("review", review)
+    builder.add_node("close_memo", close_memo)
 
     builder.add_edge(START, "prepare")
     builder.add_conditional_edges("prepare", send_workers, ["read_document"])
@@ -35,8 +38,10 @@ def build_graph(checkpointer=None, store=None):
     builder.add_edge("collateral", "calculate")
     builder.add_edge("calculate", "determine_recommendation")
     builder.add_edge("determine_recommendation", "write_memo")
-    builder.add_edge("write_memo", END)
+    builder.add_edge("write_memo", "review")
+    builder.add_edge("close_memo", END)
 
     return builder.compile(checkpointer=checkpointer, store=store)
+
 
 graph = build_graph()
