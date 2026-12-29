@@ -393,30 +393,30 @@ Subgraph `income` menulis key `income` dan `findings` ke parent. Parent menerima
 
 Test otomatis di `tests/` belum diperbarui ke nama bahasa Inggris yang baru. Periksa hasil graph secara manual lewat LangGraph Studio dengan `application_dir` menunjuk folder berkas, lalu bandingkan angka dan Temuan.
 
-### Hasil yang harus benar
+### Kasus yang dijalankan
 
-Untuk berkas bersih:
+Kamu tidak perlu menjalankan 30 berkas. Untuk ticket 03, jalankan tiga berkas ini saja. Tiap berkas menguji satu perilaku.
 
-- `income` sama dengan gaji bersih di slip dan rata-rata gaji masuk di mutasi.
-- `findings` kosong.
-- `recommendation` bernilai `eligible` jika DSR dan LTV di bawah batas.
+| `application_dir` | Yang diuji | `income` | Kode di `findings` | `dsr` (kira-kira) | `recommendation` |
+| --- | --- | --- | --- | --- | --- |
+| `data/berkas/kasus-01` | Berkas bersih | `25000000` | kosong | `0.3151` | `eligible` |
+| `data/berkas/kasus-06` | Gaji slip Rp25.000.000, mutasi Rp20.000.000 | `20000000` | `SALARY_MISMATCH` | `0.2954` | `needs_data` |
+| `data/berkas/kasus-07` | Setoran tunai Rp15.000.000, gaji Rp25.000.000 | `25000000` | `UNUSUAL_DEPOSIT` | `0.3151` | `needs_data` |
 
-Untuk berkas dengan slip Rp10.000.000 dan mutasi Rp8.000.000 per bulan:
+Periksa juga isi Temuan:
 
-- `income` bernilai `8000000`.
-- `findings` berisi satu Temuan `SALARY_MISMATCH`.
-- `evidence` berisi angka slip dan angka mutasi.
-- `document` bernilai `payslip`.
-- `dsr` dihitung dengan penghasilan `8000000`, bukan `10000000`.
-- `recommendation` menjadi `needs_data` jika tidak ada alasan `not_eligible`.
+- `SALARY_MISMATCH`: `document` bernilai `payslip`. `evidence` berisi angka slip dan angka mutasi.
+- `UNUSUAL_DEPOSIT`: `document` bernilai `bank_statement`. `evidence` berisi tanggal, keterangan, nominal, dan gaji acuan.
 
-Untuk berkas dengan setoran bukan gaji Rp9.000.000 dan gaji Rp15.000.000:
+Jika ketiganya cocok, ticket 03 selesai. Berkas berikut opsional, untuk memeriksa kasus gabungan dan sumber gaji yang hilang:
 
-- `findings` berisi `UNUSUAL_DEPOSIT` dengan bukti tanggal, keterangan, dan nominal.
-- `document` bernilai `bank_statement`.
-- `recommendation` menjadi `needs_data` jika tidak ada alasan `not_eligible`.
+| `application_dir` | Yang diuji | `income` | Kode di `findings` |
+| --- | --- | --- | --- |
+| `data/berkas/kasus-19` | Dua masalah sekaligus | `24000000` | `SALARY_MISMATCH`, `UNUSUAL_DEPOSIT` |
+| `data/berkas/kasus-11` | Slip gaji hilang, pakai mutasi | `25000000` | `MISSING_DOCUMENT` |
+| `data/berkas/kasus-12` | Mutasi hilang, pakai slip | `25000000` | `MISSING_DOCUMENT` |
 
-Kamu bisa memakai folder `data/berkas/kasus-01` sampai `data/berkas/kasus-30` dan membandingkan `income`, `findings`, dan `dsr` dengan angka di dokumen.
+Semua 30 berkas baru dipakai di evaluasi (ticket 09).
 
 ## Kesalahan umum
 
