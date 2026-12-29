@@ -3,6 +3,7 @@
 from langgraph.runtime import Runtime
 
 from ..context import Context
+from ..domain.extraction import parse_model
 from ..domain.formulas import annuity_installment, compute_dsr, compute_ltv
 from ..schemas import Appraisal, ApplicationForm
 from ..state import State
@@ -10,28 +11,23 @@ from ..state import State
 
 def calculate(state: State) -> dict:
     extracted = state.get("extracted", {})
-    data = extracted.get("application_form")
-    if not data:
+    application_form = parse_model(extracted, "application_form", ApplicationForm)
+    if application_form is None:
         return {"mortgage_installment": None, "dsr": None, "ltv": None}
-    application_form = ApplicationForm.model_validate(data)
     mortgage_installment = annuity_installment(
         application_form.loan_amount,
         application_form.annual_rate,
         application_form.tenor_months,
     )
-    existing_installments = application_form.stated_other_installments
-    dsr = compute_dsr(existing_installments, mortgage_installment, state.get("income"))
-    ltv = None
-    appraisal_data = extracted.get("appraisal")
-    if appraisal_data:
-        appraisal = Appraisal.model_validate(appraisal_data)
-        ltv = compute_ltv(application_form.loan_amount, appraisal.market_value)
-    return {
-        "mortgage_installment": mortgage_installment,
-        "existing_installments": existing_installments,
-        "dsr": dsr,
-        "ltv": ltv,
-    }
+    appraisal = parse_model(extracted, "appraisal", Appraisal)
+    market_value = appraisal.market_value if appraisal else None
+    ltv = compute_ltv(application_form.loan_amount, market_value)
+    dsr = compute_dsr(
+        state.get("existing_installments", 0),
+        mortgage_installment,
+        state.get("income"),
+    )
+    return {"mortgage_installment": mortgage_installment, "dsr": dsr, "ltv": ltv}
 
 
 def determine_recommendation(state: State, runtime: Runtime[Context]) -> dict:
