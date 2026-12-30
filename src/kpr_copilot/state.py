@@ -3,6 +3,8 @@
 import operator
 from typing import Annotated, TypedDict
 
+from langgraph.graph import MessagesState
+
 
 def merge_dicts(left: dict, right: dict) -> dict:
     return {**(left or {}), **(right or {})}
@@ -62,3 +64,8 @@ class CollateralState(TypedDict):
 
 class CollateralOutput(TypedDict):
     findings: list
+
+
+class QAState(MessagesState):
+    result: dict
+    summary: str

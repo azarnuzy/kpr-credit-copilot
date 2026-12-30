@@ -17,7 +17,7 @@ Yang kamu buat di ticket ini:
 Buka notebook ini saat membaca:
 
 - `module-1/agent.ipynb`: agen dengan tool. Model memilih tool, `ToolNode` menjalankan tool, lalu model menjawab. Pola ini disebut ReAct.
-- `module-2/chatbot-summarization.ipynb`: chatbot dengan checkpointer. Jika pesan lebih dari 6, node `summarize` membuat ringkasan dan menghapus pesan lama dengan `RemoveMessage`.
+- `module-2/chatbot-summarization.ipynb`: chatbot dengan checkpointer. Jika pesan lebih dari 6, node `summarize` membuat ringkasan dan menghapus pesan lama dengan `RemoveMessage`. Di ticket ini pemicunya ukuran token, bukan jumlah pesan.
 - `module-2/trim-filter-messages.ipynb`: `RemoveMessage` dan reducer `add_messages` bekerja bersama. Pesan dengan `id` yang dihapus akan hilang dari list.
 - `module-4/learning/sub-graph.md` tidak dipakai di sini. Graph ini berdiri sendiri, terpisah dari graph `kpr`.
 
@@ -35,7 +35,7 @@ Graph tanya jawab punya bentuk seperti ini:
 ```text
 START -> call_model --(ada tool_calls)--> tools -> call_model
              |
-             +--(tanpa tool_calls, pesan > 6)--> summarize -> END
+             +--(tanpa tool_calls, riwayat besar)--> summarize -> END
              |
              +--(selesai)--> END
 ```
@@ -47,8 +47,8 @@ START -> call_model --(ada tool_calls)--> tools -> call_model
 3. Tool baca bukti `read_evidence(part)` membaca `state["result"]`. Nilai `part` yang dikenal: `numbers`, `findings`, `memo`, `extraction`, `application_form`, `payslip`, `bank_statement`, `credit_history`, dan `appraisal`. Hasilnya dikirim ke model sebagai teks JSON.
 4. `call_model` memanggil `llm.bind_tools(TOOLS).invoke(messages)`. Pesan sistem berisi instruksi, ringkasan angka penting dari `result`, dan `summary` jika ada.
 5. Jika pesan terakhir dari model berisi `tool_calls`, graph masuk ke node `tools`. Setelah tool selesai, graph kembali ke `call_model`.
-6. Jika model tidak memanggil tool dan jumlah `messages` lebih dari 6, graph masuk ke `summarize`. Node membuat ringkasan seluruh percakapan, menyimpannya di `summary`, lalu menghapus semua pesan kecuali dua pesan terakhir dengan `RemoveMessage`. Setelah itu graph selesai.
-7. Jika model tidak memanggil tool dan jumlah `messages` 6 atau kurang, graph selesai.
+6. Jika model tidak memanggil tool dan `messages` lebih dari sekitar 8.000 token, graph masuk ke `summarize`. Node membuat ringkasan percakapan, menyimpannya di `summary`, lalu menghapus pesan lama dengan `RemoveMessage`. Giliran terbaru tetap utuh, sampai sekitar 3.000 token. Giliran terakhir selalu utuh. Setelah itu graph selesai.
+7. Jika model tidak memanggil tool dan riwayat masih di bawah batas, graph selesai. Percakapan pendek tidak diringkas, berapa pun jumlah pesannya.
 8. Graph tanya jawab tidak menulis `result`, tidak menulis Store, dan tidak memakai thread graph `kpr`. Keputusan hanya bisa berubah lewat resume review di graph `kpr` (ticket 05).
 
 Kenapa tanya jawab tidak bisa mengubah Keputusan? Ada tiga lapis pengaman:
@@ -288,6 +288,7 @@ Buat file baru `src/kpr_copilot/qa.py`.
 import json
 
 from langchain_core.messages import HumanMessage, RemoveMessage, SystemMessage
+from langchain_core.messages.utils import count_tokens_approximately
 from langgraph.graph import END, START, StateGraph
 from langgraph.prebuilt import ToolNode
 from langgraph.runtime import Runtime
@@ -297,6 +298,23 @@ from .llm import get_llm
 from .prompts import QA_PROMPT, SUMMARY_PROMPT
 from .state import QAState
 from .tools import TOOLS
+
+SUMMARIZE_AT_TOKENS = 8_000
+KEEP_TOKENS = 3_000
+
+
+def cut_index(messages: list) -> int:
+    """Index of the first message to keep: a HumanMessage, or 0.
+
+    Keeps the newest turns that fit KEEP_TOKENS, and always the last turn.
+    """
+    keep = 0
+    for index in range(len(messages) - 1, -1, -1):
+        if isinstance(messages[index], HumanMessage):
+            if keep and count_tokens_approximately(messages[index:]) > KEEP_TOKENS:
+                break
+            keep = index
+    return keep
 
 
 def call_model(state: QAState, runtime: Runtime[Context]) -> dict:
@@ -320,7 +338,7 @@ def next_step(state: QAState) -> str:
     messages = state.get("messages", [])
     if messages and messages[-1].tool_calls:
         return "tools"
-    if len(messages) > 6:
+    if count_tokens_approximately(messages) > SUMMARIZE_AT_TOKENS and cut_index(messages):
         return "summarize"
     return END
 
@@ -335,13 +353,15 @@ def summarize(state: QAState, runtime: Runtime[Context]) -> dict:
         )
     else:
         instruction = "Buat ringkasan singkat percakapan di atas:"
+    history = state["messages"]
+    old = history[: cut_index(history)]
     messages = (
         [SystemMessage(content=SUMMARY_PROMPT)]
-        + list(state.get("messages", []))
+        + old
         + [HumanMessage(content=instruction)]
     )
     answer = llm.invoke(messages)
-    delete = [RemoveMessage(id=m.id) for m in state["messages"][:-2]]
+    delete = [RemoveMessage(id=m.id) for m in old]
     return {"summary": answer.content, "messages": delete}
 
 
@@ -363,8 +383,8 @@ qa_graph = build_qa_graph()
 Cara membaca kode ini:
 
 1. `call_model` memanggil model yang sudah terikat tool. Pesan sistem memuat ringkasan hasil dan `summary` lama. Pesan percakapan ikut dikirim.
-2. `next_step` memilih node berikutnya. Jika pesan terakhir punya `tool_calls`, pilih `tools`. Jika tidak dan pesan lebih dari 6, pilih `summarize`. Selain itu selesai.
-3. `summarize` membuat ringkasan. `RemoveMessage(id=m.id)` untuk semua pesan kecuali dua terakhir menghapus pesan lama dari state. Reducer `add_messages` yang mengurus penghapusan.
+2. `next_step` memilih node berikutnya. Jika pesan terakhir punya `tool_calls`, pilih `tools`. Jika tidak dan riwayat lebih dari `SUMMARIZE_AT_TOKENS`, pilih `summarize`. Selain itu selesai.
+3. `summarize` hanya meringkas pesan yang akan dihapus, yaitu semua pesan sebelum `cut_index`. `RemoveMessage(id=m.id)` menghapusnya, dan reducer `add_messages` yang mengurus penghapusan. Potongan harus di batas pertanyaan, bukan di jumlah pesan tetap seperti `[:-2]`. Dengan `[:-2]`, giliran yang memakai tool menyisakan `ToolMessage` tanpa `AIMessage` yang memanggilnya, dan API model menolak riwayat seperti itu. `count_tokens_approximately` hanya memperkirakan, tanpa memanggil model. Angka 8.000 dan 3.000 adalah nilai awal, bukan standar.
 4. `build_qa_graph` menyusun graph. `checkpointer=None` berarti tanpa penyimpan; pemanggil bisa memberi `InMemorySaver` atau `SqliteSaver` untuk percakapan banyak giliran.
 5. `qa_graph` adalah variabel untuk didaftarkan di `langgraph.json` pada ticket 10.
 
@@ -378,12 +398,13 @@ Tanya jawab memakai `result` dari graph `kpr`. Contoh di bawah memakai checkpoin
 from langchain_core.messages import HumanMessage
 from langgraph.checkpoint.memory import InMemorySaver
 
+from kpr_copilot.context import Context
 from kpr_copilot.graph import build_graph
 from kpr_copilot.qa import build_qa_graph
 
 graph = build_graph(checkpointer=InMemorySaver())
 config = {"configurable": {"thread_id": "berkas-01"}}
-graph.invoke({"application_dir": "data/berkas/kasus-01"}, config)
+graph.invoke({"application_dir": "data/berkas/kasus-01"}, config, context=Context())
 result = graph.get_state(config).values
 
 qa = build_qa_graph(checkpointer=InMemorySaver())
@@ -399,6 +420,7 @@ answer = qa.invoke(
         "result": dict(result),
     },
     qa_config,
+    context=Context(),
 )
 print(answer["messages"][-1].content)
 
@@ -409,6 +431,7 @@ answer = qa.invoke(
         "result": dict(result),
     },
     qa_config,
+    context=Context(),
 )
 print(answer["messages"][-1].content)
 ```
@@ -449,9 +472,10 @@ Pertanyaan "Berapa DSR?" dengan LLM tiruan yang memanggil `read_evidence` dan `c
 
 Percakapan panjang:
 
-- Setelah lebih dari 6 pesan dan model tidak memanggil tool, node `summarize` berjalan.
+- Sepuluh pertanyaan pendek tidak membuat ringkasan. Semua pesan tetap ada.
+- Jika riwayat lebih dari sekitar 8.000 token dan model tidak memanggil tool, node `summarize` berjalan. Untuk mencobanya, kirim beberapa pertanyaan yang sangat panjang, atau kecilkan `SUMMARIZE_AT_TOKENS` sementara.
 - `state["summary"]` berisi teks ringkasan.
-- Jumlah `messages` tersisa 2 atau kurang. `RemoveMessage` menghapus sisanya.
+- `messages` yang tersisa dimulai dari sebuah `HumanMessage`. Tidak ada `ToolMessage` tanpa `AIMessage` pemanggilnya.
 - Giliran berikutnya memakai `summary` di pesan sistem.
 
 Graph tetap berjalan tanpa checkpointer untuk satu giliran. Dengan checkpointer, riwayat dan `summary` disimpan per `thread_id`.
@@ -462,7 +486,7 @@ Graph tetap berjalan tanpa checkpointer untuk satu giliran. Dengan checkpointer,
 - Model tidak pernah memanggil tool: deskripsi tool kurang jelas, atau `bind_tools` lupa dipanggil. Periksa docstring dan `llm.bind_tools(TOOLS)`.
 - Tool `calculate_dsr` bentrok dengan fungsi impor: pakai alias `compute_dsr as compute_dsr_pure` seperti contoh. Tanpa alias, fungsi tool menimpa fungsi asli dan memanggil dirinya sendiri tanpa henti.
 - `InvalidUpdateError` atau error `id` saat `RemoveMessage`: pesan di state belum punya `id`. Pesan yang masuk lewat `add_messages` mendapat `id` otomatis. Jangan membuat state sendiri dengan `operator.add` untuk `messages`.
-- Riwayat tidak pernah diringkas: batas `len(messages) > 6` tidak pernah tercapai, atau node `summarize` tidak terhubung ke conditional edge.
+- Riwayat tidak pernah diringkas: batas `SUMMARIZE_AT_TOKENS` belum tercapai, atau node `summarize` tidak terhubung ke conditional edge.
 - Ringkasan hilang setelah giliran baru: `call_model` tidak menambahkan `summary` ke pesan sistem. Periksa bagian `if note:`.
 - Tanya jawab mengubah `result`: jangan menambahkan node atau tool yang mengembalikan update untuk key `result`. Tanya jawab hanya membaca.
 - `KeyError: 'result'` di tool: pemanggil tidak mengirim `result` di input graph. Input wajib berisi `messages` dan `result`.

@@ -1,7 +1,8 @@
 {
   "dependencies": ["."],
   "graphs": {
-    "kpr": "kpr_copilot.graph:graph"
+    "kpr": "kpr_copilot.graph:graph",
+    "qa": "kpr_copilot.qa:qa_graph"
   },
   "env": "./.env",
   "python_version": "3.13"
