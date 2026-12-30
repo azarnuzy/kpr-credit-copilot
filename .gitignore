@@ -8,3 +8,4 @@ ui/.state/
 data/scan/
 
 *.sqlite
+*.egg-info/
