@@ -121,6 +121,7 @@ Pemilik proyek menulis kode LangGraph dan kalkulator kredit secara manual dari t
 | 09 | Evaluasi 30 berkas di LangSmith | [eval/README.md](eval/README.md) |
 | 10 | Deployment lokal dengan `langgraph dev` dan SDK | [tutorial/10-deployment-lokal.md](tutorial/10-deployment-lokal.md) |
 | 11 | UI web dan showcase | `ui/app.py` dan README ini |
+| 12 | Chatbot di atas graph `kpr` | [tutorial/12-chatbot.md](tutorial/12-chatbot.md) |
 
 ## Perintah
 
